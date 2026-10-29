@@ -1,0 +1,23 @@
+{
+  "screen": "MainScreen1",
+  "replace_control": "ScreenContainer1",
+  "form": "Form1",
+  "gallery": "RecordsGallery1",
+  "form_cards": 9,
+  "source_mapping": {
+    "Title": "Título",
+    "Created": "Criado",
+    "Description": "Description",
+    "Requester": "Requester",
+    "Department": "Department",
+    "Category": "Category",
+    "Priority": "Priority",
+    "Status": "Status",
+    "AssignedTo": "AssignedTo",
+    "ResolvedAt": "ResolvedAt",
+    "SourceID": "SourceID",
+    "SourceCreated": "SourceCreated"
+  },
+  "studio_validation": "pending",
+  "original_msapp_modified": false
+}

@@ -1,5 +1,7 @@
 # Integração rápida com a lista Tickets
 
+**Arquivo real recebido e inspecionado em 21/12/2026:** o app usa MainScreen1, RecordsGallery1 e Form1. A fonte já contém o esquema dos chamados, mas o formulário exportado possui apenas Título e Anexos. O [código de substituição do contêiner](generated/README.md) foi preparado com esses nomes e campos; use esse fluxo em vez de aplicar uma a uma as fórmulas genéricas. Aceitação e testes no Studio continuam pendentes.
+
 ## Estado confirmado
 
 Em 21/12/2026, o usuário informou execução bem-sucedida da automação SharePoint, importação dos 150 chamados e conferência dos campos preenchidos. Cadastro inicial com persistência já havia sido confirmado. Personalização do app, CRUD completo e Power BI ainda não foram validados.

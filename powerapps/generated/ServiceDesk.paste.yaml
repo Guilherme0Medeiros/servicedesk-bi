@@ -1,0 +1,1624 @@
+- ScreenContainer1:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: |-
+        =ColorValue("#F4F6F8")
+      Height: =Parent.Height
+      LayoutAlignItems: =LayoutAlignItems.Stretch
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutGap: |-
+        =12
+      PaddingBottom: =16
+      PaddingLeft: =16
+      PaddingRight: =16
+      PaddingTop: =16
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =Parent.Width
+    Children:
+      - TableNameContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            FillPortions: =0
+            Height: =68
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutMinHeight: =16
+          Children:
+            - TableNameLabel1:
+                Control: Label@2.5.1
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  Fill: =ColorValue("#1E3A5F")
+                  FillPortions: =1
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =68
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  Size: |-
+                    =20
+                  Text: |-
+                    ="Internal Service Desk"
+      - BodyContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =16
+            PaddingBottom: =2
+            PaddingLeft: =2
+            PaddingRight: =2
+            PaddingTop: =2
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+          Children:
+            - SidebarContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =If(And(MainScreen1.Size = ScreenSize.Small, Or(newMode, editMode, itemSelected)), 0, 3)
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  LayoutMinWidth: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =10
+                  Visible: =If(And(MainScreen1.Size = ScreenSize.Small, Or(newMode, editMode, itemSelected)), false, true)
+                Children:
+                  - SearchContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(245, 245, 245, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - SearchInput1:
+                            Control: Classic/TextInput@2.3.2
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =1
+                              Color: =RGBA(70, 68, 64, 1)
+                              Default: =""
+                              DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+                              DisabledColor: =ColorFade(Self.Color, 40%)
+                              DisabledFill: =Self.Fill
+                              Fill: =RGBA(0, 0, 0, 0)
+                              FillPortions: =1
+                              FocusedBorderThickness: =3
+                              Font: =Font.'Open Sans'
+                              Height: =44
+                              HintText: |-
+                                ="Pesquisar pelo início do título"
+                              HoverBorderColor: =Self.Color
+                              HoverColor: =Self.Color
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              LayoutMinWidth: =0
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Size: =14
+                              AccessibleLabel: |-
+                                ="Pesquisar chamados"
+                        - SearchIcon1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                              DisabledColor: =RGBA(119, 119, 119, 1)
+                              Height: =44
+                              Icon: =Icon.Search
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =10
+                              PaddingLeft: =10
+                              PaddingRight: =10
+                              PaddingTop: =10
+                              Width: =44
+                  - SdFilters:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =96
+                        LayoutGap: |-
+                          =8
+                        LayoutMinWidth: |-
+                          =0
+                        DropShadow: |-
+                          =DropShadow.None
+                        DisplayMode: |-
+                          =If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)
+                      Children:
+                        - SdFilterStatus:
+                            Control: Classic/DropDown@2.3.1
+                            Properties:
+                              Items: |-
+                                =["Todos", "Aberto", "Em andamento", "Resolvido"]
+                              Default: |-
+                                ="Todos"
+                              Value: |-
+                                ="Value"
+                              AccessibleLabel: |-
+                                ="Filtrar status"
+                              AllowEmptySelection: |-
+                                =false
+                              DisplayMode: |-
+                                =If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)
+                              BorderColor: |-
+                                =ColorValue("#CBD5E1")
+                              Color: |-
+                                =ColorValue("#1E3A5F")
+                              Fill: |-
+                                =Color.White
+                              Font: |-
+                                =Font.'Segoe UI'
+                              Size: |-
+                                =11
+                              Height: |-
+                                =40
+                              Width: |-
+                                =Parent.Width - 8
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              ChevronBackground: |-
+                                =ColorValue("#1E3A5F")
+                              ChevronFill: |-
+                                =Color.White
+                        - SdFilterPriority:
+                            Control: Classic/DropDown@2.3.1
+                            Properties:
+                              Items: |-
+                                =["Todas", "Baixa", "Média", "Alta", "Crítica"]
+                              Default: |-
+                                ="Todas"
+                              Value: |-
+                                ="Value"
+                              AccessibleLabel: |-
+                                ="Filtrar prioridade"
+                              AllowEmptySelection: |-
+                                =false
+                              DisplayMode: |-
+                                =If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)
+                              BorderColor: |-
+                                =ColorValue("#CBD5E1")
+                              Color: |-
+                                =ColorValue("#1E3A5F")
+                              Fill: |-
+                                =Color.White
+                              Font: |-
+                                =Font.'Segoe UI'
+                              Size: |-
+                                =11
+                              Height: |-
+                                =40
+                              Width: |-
+                                =Parent.Width - 8
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              ChevronBackground: |-
+                                =ColorValue("#1E3A5F")
+                              ChevronFill: |-
+                                =Color.White
+                  - NewRecordButtonBarContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - NewRecordAddIcon1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =44
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Add
+                              OnSelect: |-
+                                =ResetForm(Form1); NewForm(Form1); UpdateContext({newMode: true, editMode: false, deleteMode: false})
+                              PaddingBottom: =10
+                              PaddingLeft: =10
+                              PaddingRight: =10
+                              PaddingTop: =10
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =44
+                        - NewRecordLabel1:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FillPortions: =1
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Text: |-
+                                ="Novo chamado"
+                              OnSelect: |-
+                                =Select(NewRecordAddIcon1)
+                  - RecordsListSeparator1:
+                      Control: Rectangle@2.3.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledFill: =RGBA(161, 159, 157, 1)
+                        Fill: =RGBA(225, 223, 221, 1)
+                        FocusedBorderThickness: =4
+                        Height: =1
+                        HoverFill: =ColorValue("#1E3A5F")
+                        LayoutMinWidth: =200
+                        PressedFill: =ColorValue("#1E3A5F")
+                  - RecordsGallery1:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_ThreeTextVariant_ver5.0
+                      Properties:
+                        BorderColor: =RGBA(245, 245, 245, 1)
+                        Default: =CurrentItem
+                        Fill: |-
+                          =Color.White
+                        Items: |-
+                          =SortByColumns(Filter([@Tickets], StartsWith('Título', SearchInput1.Text), (SdFilterStatus.Selected.Value = "Todos" || Status.Value = SdFilterStatus.Selected.Value), (SdFilterPriority.Selected.Value = "Todas" || Priority.Value = SdFilterPriority.Selected.Value)), "Created", SortOrder.Descending)
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =UpdateContext({ itemSelected: true, CurrentItem: ThisItem })
+                        TemplateFill: |-
+                          =If(ThisItem.IsSelected, ColorValue("#E8EEF5"), Color.White)
+                        TemplateSize: |-
+                          =140
+                        DisplayMode: |-
+                          =If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)
+                      Children:
+                        - Title1:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                              Height: =Self.Size * 1.8
+                              OnSelect: =Select(Parent)
+                              PaddingBottom: =0
+                              PaddingLeft: =12
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =ThisItem.Título
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Parent.TemplateWidth - 86
+                              X: =16
+                              Y: =(Parent.TemplateHeight - (Self.Size*1.8 + Subtitle1.Size*1.8 + 2 + Body1.Size*1.8)) / 2
+                        - Subtitle1:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              Color: =RGBA(96, 94, 92, 1)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                              Height: =Self.Size * 1.8
+                              OnSelect: =Select(Parent)
+                              PaddingBottom: =0
+                              PaddingLeft: =12
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: |-
+                                =10
+                              Text: |-
+                                ="#" & Text(ThisItem.ID) & " · " & ThisItem.Department.Value
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Title1.Width
+                              X: =Title1.X
+                              Y: =Title1.Y + Title1.Height
+                        - Body1:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              Color: |-
+                                =If(ThisItem.Priority.Value = "Crítica", ColorValue("#DC2626"), ColorValue("#475569"))
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                              Height: |-
+                                =44
+                              OnSelect: =Select(Parent)
+                              PaddingBottom: =0
+                              PaddingLeft: =12
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: |-
+                                =10
+                              Text: |-
+                                =ThisItem.Status.Value & " · " & ThisItem.Priority.Value & Char(10) & Text(Coalesce(ThisItem.SourceCreated, ThisItem.'Criado'), "dd/mm/yyyy hh:mm")
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Title1.Width
+                              X: =Title1.X
+                              Y: =Subtitle1.Y + Subtitle1.Height
+                        - NextArrow1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              AccessibleLabel: =Self.Tooltip
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(166, 166, 166, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =50
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.ChevronRight
+                              OnSelect: =Select(Parent)
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Tooltip: ="Exibir detalhes do item"
+                              Width: =50
+                              X: =Parent.TemplateWidth - Self.Width - 12
+                              Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+                        - Separator1:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =8
+                              OnSelect: =Select(Parent)
+                              Width: =Parent.TemplateWidth
+                              Y: =Parent.TemplateHeight - Self.Height
+                        - Rectangle1:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Fill: =ColorValue("#1E3A5F")
+                              Height: =Parent.TemplateHeight - Separator1.Height
+                              OnSelect: =Select(Parent)
+                              Visible: =ThisItem.IsSelected
+                              Width: =4
+            - RightContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =7
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =2
+                  PaddingLeft: =2
+                  PaddingRight: =2
+                  PaddingTop: =2
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =If(Or(deleteMode, And(MainScreen1.Size = ScreenSize.Small, !newMode, !editMode, !itemSelected)), false, true)
+                  Width: =0
+                Children:
+                  - SelectedRecordHeaderContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                      Children:
+                        - BackIconButton1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =50
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.ChevronLeft
+                              OnSelect: |-
+                                =UpdateContext({ itemSelected: false })
+                              PaddingBottom: =12
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =12
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              TabIndex: =0
+                              Visible: =If(MainScreen1.Size = ScreenSize.Small, And(!editMode, !newMode, !deleteMode), false)
+                              Width: =50
+                        - SelectedRecordTitle1:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FillPortions: =1
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              PaddingLeft: =30
+                              Text: |-
+                                =If(newMode, "Novo chamado", "#" & Text(Form1.Item.ID) & " · " & Form1.Item.'Título')
+                        - SubmitFormButton1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =50
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Check
+                              OnSelect: |-
+                                =If(Form1.Valid && !IsBlank(Trim(DataCardValue1.Text)) && !IsBlank(Trim(SdDescription.Text)) && !IsBlank(Trim(SdRequester.Text)), SubmitForm(Form1), Notify("Preencha os campos obrigatórios.", NotificationType.Error))
+                              PaddingBottom: =12
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =12
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              TabIndex: =0
+                              Visible: =Or(editMode, newMode)
+                              Width: =50
+                              Tooltip: |-
+                                ="Salvar chamado"
+                        - ResetFormButton1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =50
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Cancel
+                              OnSelect: |-
+                                =ResetForm(Form1); UpdateContext({ editMode: false, newMode: false });
+                              PaddingBottom: =12
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =12
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              TabIndex: =0
+                              Visible: =Or(editMode, newMode)
+                              Width: =50
+                        - EditIconButton1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =50
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Edit
+                              OnSelect: |-
+                                =UpdateContext({editMode: true, newMode: false, selectedRecord: Form1.Item}); EditForm(Form1)
+                              PaddingBottom: =12
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =12
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              TabIndex: =0
+                              Visible: =And(!editMode, !newMode, !deleteMode)
+                              Width: =50
+                        - DeleteIconButton1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =ColorValue("#1E3A5F")
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =50
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Trash
+                              OnSelect: |-
+                                =UpdateContext({deleteMode: true, deleteCancelled: false, selectedRecord: Form1.Item})
+                              PaddingBottom: =12
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =12
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              TabIndex: =0
+                              Visible: =And(!editMode, !newMode, !deleteMode)
+                              Width: =50
+                  - MainContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        LayoutDirection: =LayoutDirection.Vertical
+                      Children:
+                        - Form1:
+                            Control: Form@2.4.4
+                            Variant: Classic
+                            Layout: Vertical
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              DataSource: =[@Tickets]
+                              DefaultMode: =If(newMode, FormMode.New, editMode, FormMode.Edit, FormMode.View)
+                              Item: |-
+                                =If(newMode, Defaults([@Tickets]), Coalesce(CurrentItem, RecordsGallery1.Selected))
+                              LayoutMinWidth: =300
+                              NumberOfColumns: |-
+                                =1
+                              OnFailure: |-
+                                =Notify("Não foi possível salvar. " & Self.Error, NotificationType.Error)
+                              OnSuccess: |-
+                                =Refresh(Tickets); UpdateContext({CurrentItem: Self.LastSubmit, editMode: false, newMode: false, itemSelected: true}); Notify("Chamado salvo com sucesso.", NotificationType.Success)
+                            Children:
+                              - Título_DataCard1:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicTextualEdit
+                                  IsLocked: true
+                                  Properties:
+                                    BorderColor: =RGBA(245, 245, 245, 1)
+                                    DataField: ="Title"
+                                    Default: =ThisItem.Título
+                                    DisplayName: |-
+                                      ="Título"
+                                    MaxLength: =DataSourceInfo([@Tickets], DataSourceInfo.MaxLength, Título)
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =Trim(DataCardValue1.Text)
+                                    Width: |-
+                                      =Parent.Width
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =0
+                                    Height: |-
+                                      =112
+                                  Children:
+                                    - DataCardKey1:
+                                        Control: Label@2.5.1
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          AutoHeight: =true
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =34
+                                          PaddingLeft: =0
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 60
+                                          Wrap: =false
+                                          X: =30
+                                          Y: =10
+                                    - DataCardValue1:
+                                        Control: Classic/TextInput@2.3.2
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Default: =Parent.Default
+                                          DelayOutput: =true
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          DisplayMode: =Parent.DisplayMode
+                                          Font: =Font.'Segoe UI'
+                                          HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                          HoverColor: =RGBA(50, 49, 48, 1)
+                                          HoverFill: =RGBA(255, 255, 255, 1)
+                                          MaxLength: =Parent.MaxLength
+                                          PaddingLeft: |-
+                                            =10
+                                          PressedBorderColor: =ColorValue("#1E3A5F")
+                                          PressedColor: =RGBA(50, 49, 48, 1)
+                                          PressedFill: =RGBA(255, 255, 255, 1)
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Tooltip: =Parent.DisplayName
+                                          Width: =Parent.Width - 60
+                                          X: =30
+                                          Y: =DataCardKey1.Y + DataCardKey1.Height + 5
+                                          Height: |-
+                                            =40
+                                          Size: |-
+                                            =11
+                                    - ErrorMessage1:
+                                        Control: Label@2.5.1
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          AutoHeight: =true
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(168, 0, 0, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(168, 0, 0, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =10
+                                          Live: =Live.Assertive
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Text: =Parent.Error
+                                          Visible: =Parent.DisplayMode=DisplayMode.Edit
+                                          Width: =Parent.Width - 60
+                                          X: =30
+                                          Y: =DataCardValue1.Y + DataCardValue1.Height
+                                    - StarVisible1:
+                                        Control: Label@2.5.1
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =DataCardKey1.Height
+                                          PaddingLeft: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Wrap: =false
+                                          Y: =DataCardKey1.Y
+                              - Description_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicTextualEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="Description"
+                                    Default: |-
+                                      =ThisItem.Description
+                                    DisplayName: |-
+                                      ="Descrição"
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =Trim(SdDescription.Text)
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =160
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =1
+                                  Children:
+                                    - SdDescriptionKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdDescription:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          Default: |-
+                                            =Coalesce(Parent.Default, "")
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          MaxLength: |-
+                                            =63999
+                                          Mode: |-
+                                            =TextMode.MultiLine
+                                          Height: |-
+                                            =88
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          Size: |-
+                                            =11
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          BorderColor: |-
+                                            =If(IsBlank(Parent.Error), ColorValue("#CBD5E1"), Color.Red)
+                                          Fill: |-
+                                            =Color.White
+                                          PaddingLeft: |-
+                                            =10
+                                          DelayOutput: |-
+                                            =true
+                                    - SdDescriptionError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =130
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - Requester_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicTextualEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="Requester"
+                                    Default: |-
+                                      =ThisItem.Requester
+                                    DisplayName: |-
+                                      ="Solicitante"
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =Trim(SdRequester.Text)
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =2
+                                  Children:
+                                    - SdRequesterKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdRequester:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          Default: |-
+                                            =Coalesce(Parent.Default, "")
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          MaxLength: |-
+                                            =255
+                                          Mode: |-
+                                            =TextMode.SingleLine
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          Size: |-
+                                            =11
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          BorderColor: |-
+                                            =If(IsBlank(Parent.Error), ColorValue("#CBD5E1"), Color.Red)
+                                          Fill: |-
+                                            =Color.White
+                                          PaddingLeft: |-
+                                            =10
+                                          DelayOutput: |-
+                                            =true
+                                    - SdRequesterError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - Department_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicComboBoxEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="Department"
+                                    Default: |-
+                                      =ThisItem.Department
+                                    DisplayName: |-
+                                      ="Departamento"
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =SdDepartment.Selected
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =3
+                                  Children:
+                                    - SdDepartmentKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdDepartment:
+                                        Control: Classic/DropDown@2.3.1
+                                        Properties:
+                                          Items: |-
+                                            =Choices([@Tickets].Department)
+                                          Default: |-
+                                            =Parent.Default.Value
+                                          Value: |-
+                                            ="Value"
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          AllowEmptySelection: |-
+                                            =true
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          BorderColor: |-
+                                            =ColorValue("#CBD5E1")
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                          Fill: |-
+                                            =Color.White
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          Size: |-
+                                            =11
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          ChevronBackground: |-
+                                            =ColorValue("#1E3A5F")
+                                          ChevronFill: |-
+                                            =Color.White
+                                    - SdDepartmentError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - Category_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicComboBoxEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="Category"
+                                    Default: |-
+                                      =ThisItem.Category
+                                    DisplayName: |-
+                                      ="Categoria"
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =SdCategory.Selected
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =4
+                                  Children:
+                                    - SdCategoryKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdCategory:
+                                        Control: Classic/DropDown@2.3.1
+                                        Properties:
+                                          Items: |-
+                                            =Choices([@Tickets].Category)
+                                          Default: |-
+                                            =Parent.Default.Value
+                                          Value: |-
+                                            ="Value"
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          AllowEmptySelection: |-
+                                            =true
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          BorderColor: |-
+                                            =ColorValue("#CBD5E1")
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                          Fill: |-
+                                            =Color.White
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          Size: |-
+                                            =11
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          ChevronBackground: |-
+                                            =ColorValue("#1E3A5F")
+                                          ChevronFill: |-
+                                            =Color.White
+                                    - SdCategoryError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - Priority_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicComboBoxEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="Priority"
+                                    Default: |-
+                                      =ThisItem.Priority
+                                    DisplayName: |-
+                                      ="Prioridade"
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =SdPriority.Selected
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =5
+                                  Children:
+                                    - SdPriorityKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdPriority:
+                                        Control: Classic/DropDown@2.3.1
+                                        Properties:
+                                          Items: |-
+                                            =Choices([@Tickets].Priority)
+                                          Default: |-
+                                            =Coalesce(Parent.Default.Value, "Média")
+                                          Value: |-
+                                            ="Value"
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          AllowEmptySelection: |-
+                                            =true
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          BorderColor: |-
+                                            =ColorValue("#CBD5E1")
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                          Fill: |-
+                                            =Color.White
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          Size: |-
+                                            =11
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          ChevronBackground: |-
+                                            =ColorValue("#1E3A5F")
+                                          ChevronFill: |-
+                                            =Color.White
+                                    - SdPriorityError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - Status_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicComboBoxEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="Status"
+                                    Default: |-
+                                      =ThisItem.Status
+                                    DisplayName: |-
+                                      ="Status"
+                                    Required: |-
+                                      =true
+                                    Update: |-
+                                      =If(Form1.Mode = FormMode.New, {Value: "Aberto"}, SdStatus.Selected)
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =6
+                                    Visible: |-
+                                      =Form1.Mode <> FormMode.New
+                                  Children:
+                                    - SdStatusKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdStatus:
+                                        Control: Classic/DropDown@2.3.1
+                                        Properties:
+                                          Items: |-
+                                            =Choices([@Tickets].Status)
+                                          Default: |-
+                                            =If(Form1.Mode = FormMode.New, "Aberto", Coalesce(Parent.Default.Value, "Aberto"))
+                                          Value: |-
+                                            ="Value"
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          AllowEmptySelection: |-
+                                            =true
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          BorderColor: |-
+                                            =ColorValue("#CBD5E1")
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                          Fill: |-
+                                            =Color.White
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          Size: |-
+                                            =11
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          ChevronBackground: |-
+                                            =ColorValue("#1E3A5F")
+                                          ChevronFill: |-
+                                            =Color.White
+                                    - SdStatusError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - AssignedTo_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicTextualEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="AssignedTo"
+                                    Default: |-
+                                      =ThisItem.AssignedTo
+                                    DisplayName: |-
+                                      ="Responsável"
+                                    Required: |-
+                                      =false
+                                    Update: |-
+                                      =Trim(SdAssignedTo.Text)
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =7
+                                  Children:
+                                    - SdAssignedToKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdAssignedTo:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          Default: |-
+                                            =Coalesce(Parent.Default, "")
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          MaxLength: |-
+                                            =255
+                                          Mode: |-
+                                            =TextMode.SingleLine
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          Size: |-
+                                            =11
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          BorderColor: |-
+                                            =If(IsBlank(Parent.Error), ColorValue("#CBD5E1"), Color.Red)
+                                          Fill: |-
+                                            =Color.White
+                                          PaddingLeft: |-
+                                            =10
+                                          DelayOutput: |-
+                                            =true
+                                    - SdAssignedToError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+                              - ResolvedAt_SdCard:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ClassicDateTimeEdit
+                                  IsLocked: false
+                                  Properties:
+                                    DataField: |-
+                                      ="ResolvedAt"
+                                    Default: |-
+                                      =ThisItem.ResolvedAt
+                                    DisplayName: |-
+                                      ="Resolução"
+                                    Required: |-
+                                      =false
+                                    Update: |-
+                                      =If(Form1.Mode = FormMode.New, Blank(), SdStatus.Selected.Value = "Resolvido", Coalesce(Form1.Item.ResolvedAt, Now()), Blank())
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =112
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =8
+                                  Children:
+                                    - SdResolvedAtKey:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.DisplayName & If(Parent.Required, " *", "")
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =28
+                                          Size: |-
+                                            =11
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                          Color: |-
+                                            =ColorValue("#1E3A5F")
+                                    - SdResolvedAt:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =If(IsBlank(Parent.Default), "Ainda não resolvido", Text(Parent.Default, "dd/mm/yyyy hh:mm"))
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =40
+                                          Height: |-
+                                            =40
+                                          Size: |-
+                                            =11
+                                    - SdResolvedAtError:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Parent.Error
+                                          Color: |-
+                                            =Color.Red
+                                          Size: |-
+                                            =10
+                                          X: |-
+                                            =24
+                                          Y: |-
+                                            =82
+                                          Width: |-
+                                            =Parent.Width - 48
+                                          Height: |-
+                                            =24
+                                          Visible: |-
+                                            =!IsBlank(Parent.Error)
+                                          Live: |-
+                                            =Live.Assertive
+            - DeleteConfirmDialogContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =7
+                  LayoutDirection: =LayoutDirection.Vertical
+                  Visible: =If(deleteMode, true, false)
+                  Width: =0
+                Children:
+                  - ConfirmDeletionLabel1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FillPortions: =1
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        Text: ="Tem certeza de que deseja excluir este registro?"
+                  - ConfirmDeleteButtonBarContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =15
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutWrap: =true
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - CancelDeleteButton1:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(255, 255, 255, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              Fill: =ColorValue("#1E3A5F")
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =RGBA(16, 110, 190, 1)
+                              OnSelect: |-
+                                =UpdateContext({ deleteMode: false, deleteCancelled: true })
+                              PressedBorderColor: =RGBA(0, 69, 120, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(16, 110, 190, 1)
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Text: ="Cancelar"
+                        - ConfirmDeleteButton1:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(255, 255, 255, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              Fill: |-
+                                =ColorValue("#DC2626")
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =RGBA(16, 110, 190, 1)
+                              OnSelect: |-
+                                =IfError(Remove([@Tickets], selectedRecord); true, Notify("Não foi possível excluir o chamado.", NotificationType.Error); false, Refresh(Tickets); UpdateContext({CurrentItem: First([@Tickets]), itemSelected: false, editMode: false, newMode: false, deleteMode: false}); Notify("Chamado excluído.", NotificationType.Success); true)
+                              PressedBorderColor: =RGBA(0, 69, 120, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(16, 110, 190, 1)
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Text: ="Excluir"
