@@ -1,5 +1,7 @@
 # Canvas App — configuração manual
 
+**Atualização em 21/12/2026:** a automação da lista e a importação dos 150 chamados foram confirmadas pelo usuário. A próxima etapa segue o [fluxo de integração rápida](INTEGRATION.md), com fórmulas geradas nos dois idiomas e inspeção da cópia real `.msapp`. As regras deste guia continuam pendentes de execução no Studio.
+
 Situação em 19/12/2026: aplicativo gerado e cadastro simples com persistência confirmados pelo usuário. Personalizações e fórmulas abaixo ainda precisam ser aplicadas e testadas. Continue no aplicativo existente; não execute novamente a geração descrita abaixo.
 
 Primeiro atualize o esquema em **Dados → Tickets → … → Atualizar** e adicione os campos ao formulário. SourceID e SourceCreated são auxiliares da importação e devem permanecer fora do formulário de edição. Veja [a sequência completa](../docs/continuation.md).
