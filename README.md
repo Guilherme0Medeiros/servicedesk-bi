@@ -59,11 +59,11 @@ flowchart LR
     B --> C[Power Query]
     C --> D[Power BI]
     E[Python] --> F[Dados sintéticos em CSV]
-    F -->|Importação manual| B
+    F -->|Carga automatizada| B
     F -->|Fonte alternativa| C
 ```
 
-O cadastro de um chamado pelo Power Apps e sua persistência na lista SharePoint já foram testados. A importação histórica, a personalização completa do aplicativo e o dashboard permanecem em desenvolvimento.
+O cadastro de um chamado pelo Power Apps e sua persistência na lista SharePoint já foram testados. A configuração automatizada da lista e a importação dos 150 chamados sintéticos foram executadas e conferidas pelo autor. A personalização completa do aplicativo e o dashboard permanecem em desenvolvimento.
 
 ## Tecnologias
 
@@ -92,6 +92,7 @@ servicedesk-bi/
 ## Documentação
 
 - [Aplicativo Power Apps](powerapps/README.md)
+- [Integração e fórmulas do aplicativo](powerapps/INTEGRATION.md)
 - [Relatório Power BI](powerbi/README.md)
 - [Indicadores de referência da amostra](data/expected_metrics.json)
 
@@ -114,6 +115,14 @@ python scripts/prepare_sharepoint_import.py
 
 A preparação preserva os identificadores e as datas históricas em `SourceID` e `SourceCreated`, sem tentar sobrescrever os campos automáticos do SharePoint. O CSV original também pode ser utilizado diretamente no Power BI.
 
+Para gerar a automação de configuração e carga da lista na sessão SharePoint do usuário:
+
+```bash
+python scripts/build_sharepoint_setup.py
+```
+
+O arquivo gerado `data/setup-tickets-sharepoint.js` oferece prévia sem gravação e execução com retomada por SourceID. Ele não publica aplicativos. A preparação das regras do Power Apps é reproduzida com `python scripts/build_powerapps_formulas.py`; essas fórmulas ainda exigem aplicação e validação no Studio.
+
 ## Roadmap
 
 - [x] Definição da arquitetura e do modelo de dados.
@@ -121,7 +130,7 @@ A preparação preserva os identificadores e as datas históricas em `SourceID` 
 - [x] Preparação dos arquivos para importação manual.
 - [x] Conexão inicial entre Power Apps e SharePoint.
 - [x] Geração do Canvas App e teste de cadastro com persistência.
-- [ ] Configuração completa da lista e importação dos dados.
+- [x] Criação automatizada das colunas e importação dos 150 chamados.
 - [ ] Personalização do aplicativo e validação completa das operações CRUD.
 - [ ] Construção e validação do dashboard Power BI.
 - [ ] Testes integrados e registro de evidências.
