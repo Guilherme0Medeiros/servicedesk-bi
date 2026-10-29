@@ -3,13 +3,10 @@
 let
     SiteUrl = "https://SEU_TENANT.sharepoint.com/SEU_SITE",
     ListId = "ID_DA_LISTA_TICKETS",
-    Fonte = SharePoint.Tables(SiteUrl, [Implementation="2.0", ViewMode="All"]),
-    Lista = Fonte{[Id=ListId]}[Items],
-
-    // O conector 2.0 pode aplicar o fuso regional e perder a informação de zona.
-    // Lê apenas as datas pela API REST oficial, que fornece os instantes UTC.
-    // Mantém os demais campos e a navegação da conexão SharePoint original.
-    LerDatasUTC = (parametros as record) as list =>
+    // Uma única origem Web: campos e datas UTC da mesma lista SharePoint.
+    // Não combina SharePoint.Tables com Web.Contents nem precisa de junção.
+    ColunasREST = {"Id", "Title", "Description", "Requester", "Department", "Category", "Priority", "Status", "AssignedTo", "Created", "ResolvedAt", "SourceID", "SourceCreated"},
+    LerTickets = (parametros as record) as list =>
         let
             pagina = Json.Document(Web.Contents(SiteUrl, [
                 RelativePath="_api/web/lists(guid'" & ListId & "')/items",
@@ -18,16 +15,11 @@ let
             ])),
             registros = pagina[value],
             proxima = Record.FieldOrDefault(pagina, "odata.nextLink", Record.FieldOrDefault(pagina, "@odata.nextLink", null))
-        in List.Combine({registros, if proxima = null then {} else @LerDatasUTC(Uri.Parts(proxima)[Query])}),
-    RegistrosUTC = LerDatasUTC([#"$select"="Id,Created,ResolvedAt,SourceCreated", #"$top"="5000"]),
-    DatasUTC = Table.FromRecords(List.Transform(RegistrosUTC, each [
-        ID=Int64.From(Record.Field(_, "Id")),
-        Created=Record.Field(_, "Created"),
-        ResolvedAt=Record.FieldOrDefault(_, "ResolvedAt", null),
-        SourceCreated=Record.FieldOrDefault(_, "SourceCreated", null)
-    ]), type table [ID=number, Created=nullable text, ResolvedAt=nullable text, SourceCreated=nullable text]),
+        in List.Combine({registros, if proxima = null then {} else @LerTickets(Uri.Parts(proxima)[Query])}),
+    Registros = LerTickets([#"$select"=Text.Combine(ColunasREST, ","), #"$top"="5000"]),
+    Lista = Table.FromRecords(Registros, ColunasREST, MissingField.UseNull),
 
-    // O conector 2.0 pode retornar os nomes de exibição em português.
+    // Preserva os nomes técnicos do modelo e normaliza Id para ID.
     NomesNormalizados = List.Accumulate(
         {{"Título", "Title"}, {"Titulo", "Title"}, {"Criado", "Created"}, {"Criado em", "Created"}, {"Id", "ID"}},
         Lista,
@@ -86,13 +78,7 @@ let
         else error "Valor de data não reconhecido. Confira a origem.",
 
     CamposTexto = {"Title", "Description", "Requester", "Department", "Category", "Priority", "Status", "AssignedTo"},
-    ChavesTipadas = Table.TransformColumns(Selecionadas, {{"ID", ParaInteiro, Int64.Type}}),
-    SemDatasRegionais = Table.RemoveColumns(ChavesTipadas, {"Created", "ResolvedAt", "SourceCreated"}),
-    JuncaoDatas = Table.NestedJoin(SemDatasRegionais, {"ID"}, DatasUTC, {"ID"}, "DatasOriginaisUTC", JoinKind.LeftOuter),
-    DatasConferidas = if List.AllTrue(List.Transform(JuncaoDatas[DatasOriginaisUTC], each Table.RowCount(_) = 1)) then JuncaoDatas
-        else error "Não foi possível localizar uma única linha de datas UTC para cada chamado. Atualize novamente e confira a lista.",
-    ComDatasUTC = Table.ExpandTableColumn(DatasConferidas, "DatasOriginaisUTC", {"Created", "ResolvedAt", "SourceCreated"}),
-    TextosLimpos = Table.TransformColumns(ComDatasUTC, List.Transform(CamposTexto, each {_, ParaTexto, type nullable text})),
+    TextosLimpos = Table.TransformColumns(Selecionadas, List.Transform(CamposTexto, each {_, ParaTexto, type nullable text})),
     Padronizadas = Table.TransformColumns(TextosLimpos, {
         {"Department", each Canonico(_, {"Produção", "Logística", "Recursos Humanos", "Financeiro", "Tecnologia da Informação", "Qualidade", "Administrativo"}), type nullable text},
         {"Category", each Canonico(_, {"Suporte técnico", "Manutenção", "Infraestrutura", "Solicitação administrativa", "Problema operacional"}), type nullable text},

@@ -6,17 +6,17 @@ A origem SharePoint já foi conectada ao Power Apps pelo usuário. Para levar es
 
 ## Origem principal — SharePoint
 
-Use `tickets-sharepoint.pq` na consulta chamada **Tickets**. O modelo mantém Implementation 2.0, ViewMode All e navegação pelo Id da lista. Preencha SiteUrl e ListId com os valores da conexão que já funcionou. A cópia local `.local/powerbi/Tickets.pq` já foi preenchida para o autor; a URL pessoal permanece fora do GitHub.
+Use `tickets-sharepoint.pq` na consulta chamada **Tickets**. A versão atual usa uma única origem Web na API REST oficial da mesma lista SharePoint, identificada pelo mesmo Id. Preencha SiteUrl e ListId com os valores da conexão que já funcionou. A cópia local `.local/powerbi/Tickets.pq` já foi preenchida para o autor; a URL pessoal permanece fora do GitHub.
 
 A consulta seleciona somente as colunas do projeto, converte Título/Criado para Title/Created, trata escolhas simples sem expandir registros em novas linhas, limpa textos, padroniza maiúsculas/minúsculas de opções e aplica os tipos. Valores de escolha desconhecidos não são substituídos silenciosamente.
 
 `SystemCreated` preserva a inserção real no SharePoint. `Created` usa SourceCreated nos chamados importados e a data de sistema nos demais; as medidas DAX existentes continuam compatíveis. ID é o ID real da lista e SourceID identifica a amostra original.
 
-As datas são lidas pela API REST oficial do mesmo site, em UTC, e unidas por ID à conexão SharePoint 2.0. Isso evita usar datas regionais sem zona que o conector pode devolver. A conversão para UTC-3 é aplicada depois, igualmente em todas as datas. Confira SourceID 1 (11/07/2026 20:49), SourceID 2 (23 horas entre abertura e resolução) e SourceID 132 (63 horas).
+Todos os campos e datas são lidos juntos pela API REST oficial do mesmo site, com paginação. Não há junção entre conectores. Isso evita datas regionais sem zona e a combinação de fontes que gerou Formula.Firewall na tentativa anterior. A conversão para UTC-3 é aplicada depois, igualmente em todas as datas. Confira SourceID 1 (11/07/2026 20:49), SourceID 2 (23 horas entre abertura e resolução) e SourceID 132 (63 horas).
 
 O autor confirmou total de 151 registros e os cartões de status no relatório. Na investigação local do modelo aberto, 72 resolvidos produziram 83,0023148148 h: apenas SourceID 132 diferia do CSV, com 62 h em vez de 63 h. A abertura estava deslocada 4 horas e a resolução 5 horas em relação à amostra, compatível com conversão regional que atravessa mudança de horário de verão. A consulta passou a buscar os instantes UTC para corrigir a origem, sem adicionar compensações artificiais às medidas DAX.
 
-Ao aplicar a versão com REST, o Power BI pode pedir credenciais também para a origem Web do mesmo SharePoint: selecione Conta organizacional e o mesmo site. Se solicitar nível de privacidade, use Organizacional para as duas origens; não desative verificações de privacidade. A correção ainda exige atualização e conferência no Power BI do autor.
+Ao aplicar a versão com REST, o Power BI pode pedir credenciais para a origem Web do SharePoint: selecione Conta organizacional e o mesmo site. Se solicitar nível de privacidade, use Organizacional; não desative verificações de privacidade. A versão com fonte única passou no parser oficial Microsoft Power Query; execução, autenticação e indicadores ainda exigem confirmação no Power BI do autor.
 
 No Editor Avançado, substitua a consulta inteira; clique em Concluído e confira o resultado antes de Fechar e aplicar. Se surgir erro de integridade, selecione a etapa **Validacao** e filtre RegistroValido = false para localizar os itens. Não remova registros para esconder inconsistências. Erros de conversão permanecem visíveis na etapa Tipadas. Falta de colunas gera mensagem com os nomes ausentes.
 
