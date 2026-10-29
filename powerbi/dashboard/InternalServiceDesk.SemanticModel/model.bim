@@ -1,0 +1,198 @@
+{
+  "name": "InternalServiceDesk",
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "pt-BR",
+    "sourceQueryCulture": "pt-BR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Tickets",
+        "columns": [
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "lineageTag": "b6e39333-c878-4a51-9c22-7eaa22a98592",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Requester",
+            "dataType": "string",
+            "sourceColumn": "Requester",
+            "lineageTag": "68f4ae72-84aa-485f-a009-0149bf6d60a1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "lineageTag": "fb620154-e479-426d-8c0a-668e99196e6a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "lineageTag": "676029aa-d8df-4a37-87eb-997d26ef2f06",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "sourceColumn": "Priority",
+            "lineageTag": "7ba484a4-79a7-4013-906c-e27e8a10153c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "lineageTag": "dfb06289-55ee-4c21-8a25-34990f7cb621",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssignedTo",
+            "dataType": "string",
+            "sourceColumn": "AssignedTo",
+            "lineageTag": "1dbde891-2d92-409a-b44d-bf23df52a633",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResolvedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "ResolvedAt",
+            "formatString": "General Date",
+            "lineageTag": "d8ceae3f-bfc0-481c-8e5a-4c3ee7cf1c40",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SourceID",
+            "dataType": "int64",
+            "sourceColumn": "SourceID",
+            "lineageTag": "7683f6ee-0c1c-47de-a803-5fdc164356ff",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SourceCreated",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceCreated",
+            "formatString": "General Date",
+            "lineageTag": "00b70c1e-e60d-4c9e-a239-b6b6dfb5ab5b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ID",
+            "dataType": "int64",
+            "sourceColumn": "ID",
+            "formatString": "0",
+            "lineageTag": "a9b32c42-4b64-42cf-9d3c-f1101cbb3b0a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Title",
+            "dataType": "string",
+            "sourceColumn": "Title",
+            "lineageTag": "eb310d7b-c607-453f-8713-9a2b55e536e1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Created",
+            "dataType": "dateTime",
+            "sourceColumn": "Created",
+            "formatString": "General Date",
+            "lineageTag": "799ffcb9-73f0-4c5a-8db4-53b419744a9d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SystemCreated",
+            "dataType": "dateTime",
+            "sourceColumn": "SystemCreated",
+            "formatString": "General Date",
+            "lineageTag": "000d26bd-37f2-40bb-81eb-d230ee59a0eb",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RegistroValido",
+            "dataType": "boolean",
+            "sourceColumn": "RegistroValido",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "e612d196-382c-46c9-917b-0321b437a069",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "DataCriacao",
+            "dataType": "dateTime",
+            "expression": "DATE(YEAR(Tickets[Created]), MONTH(Tickets[Created]), DAY(Tickets[Created]))",
+            "formatString": "dd/MM/yyyy",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "MesCriacao",
+            "dataType": "dateTime",
+            "expression": "DATE(YEAR(Tickets[Created]), MONTH(Tickets[Created]), 1)",
+            "formatString": "mmm yyyy",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total de chamados",
+            "expression": "COALESCE(COUNTROWS(Tickets), 0)",
+            "formatString": "0"
+          },
+          {
+            "name": "Chamados pendentes",
+            "expression": "\nCALCULATE(\n    [Total de chamados],\n    KEEPFILTERS(Tickets[Status] IN {\"Aberto\", \"Em andamento\"})\n)",
+            "formatString": "0"
+          },
+          {
+            "name": "Chamados resolvidos",
+            "expression": "\nCALCULATE(\n    [Total de chamados],\n    KEEPFILTERS(Tickets[Status] = \"Resolvido\")\n)",
+            "formatString": "0"
+          },
+          {
+            "name": "Taxa de resolução",
+            "expression": "\nDIVIDE([Chamados resolvidos], [Total de chamados], 0)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Tempo médio de resolução (h)",
+            "expression": "\nAVERAGEX(\n    FILTER(\n        Tickets,\n        Tickets[Status] = \"Resolvido\"\n            && NOT ISBLANK(Tickets[ResolvedAt])\n            && Tickets[ResolvedAt] >= Tickets[Created]\n    ),\n    (Tickets[ResolvedAt] - Tickets[Created]) * 24\n)",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Tickets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "// Nome da consulta no modelo: Tickets.\n// Preencha os dois parâmetros abaixo. Não publique a URL pessoal no GitHub.\nlet\n    SiteUrl = pSiteUrl,\n    ListId = pListId,\n    // Uma única origem Web: campos e datas UTC da mesma lista SharePoint.\n    // Não combina SharePoint.Tables com Web.Contents nem precisa de junção.\n    ColunasREST = {\"Id\", \"Title\", \"Description\", \"Requester\", \"Department\", \"Category\", \"Priority\", \"Status\", \"AssignedTo\", \"Created\", \"ResolvedAt\", \"SourceID\", \"SourceCreated\"},\n    LerTickets = (parametros as record) as list =>\n        let\n            pagina = Json.Document(Web.Contents(SiteUrl, [\n                RelativePath=\"_api/web/lists(guid'\" & ListId & \"')/items\",\n                Query=parametros,\n                Headers=[Accept=\"application/json;odata=nometadata\"]\n            ])),\n            registros = pagina[value],\n            proxima = Record.FieldOrDefault(pagina, \"odata.nextLink\", Record.FieldOrDefault(pagina, \"@odata.nextLink\", null))\n        in List.Combine({registros, if proxima = null then {} else @LerTickets(Uri.Parts(proxima)[Query])}),\n    Registros = LerTickets([#\"$select\"=Text.Combine(ColunasREST, \",\"), #\"$top\"=\"5000\"]),\n    Lista = Table.FromRecords(Registros, ColunasREST, MissingField.UseNull),\n\n    // Preserva os nomes técnicos do modelo e normaliza Id para ID.\n    NomesNormalizados = List.Accumulate(\n        {{\"Título\", \"Title\"}, {\"Titulo\", \"Title\"}, {\"Criado\", \"Created\"}, {\"Criado em\", \"Created\"}, {\"Id\", \"ID\"}},\n        Lista,\n        (estado, par) => if Table.HasColumns(estado, par{1}) then estado\n            else Table.RenameColumns(estado, {par}, MissingField.Ignore)\n    ),\n    Colunas = {\"ID\", \"Title\", \"Description\", \"Requester\", \"Department\", \"Category\", \"Priority\", \"Status\", \"AssignedTo\", \"Created\", \"ResolvedAt\", \"SourceID\", \"SourceCreated\"},\n    Ausentes = List.Difference(Colunas, Table.ColumnNames(NomesNormalizados)),\n    Selecionadas = if List.IsEmpty(Ausentes) then Table.SelectColumns(NomesNormalizados, Colunas)\n        else error Error.Record(\"Esquema Tickets\", \"Colunas não encontradas. Atualize a origem ou confira seus nomes.\", [Colunas=Ausentes]),\n\n    // Trata escolha simples devolvida como texto, registro ou coleção unitária.\n    // Não expande linhas nem transforma escolha múltipla em chamados duplicados.\n    ParaTexto = (valor as any) as nullable text =>\n        if valor = null then null\n        else if Value.Is(valor, type record) then\n            let\n                chaves = List.Select({\"Value\", \"value\", \"Label\", \"lookupValue\", \"LookupValue\"}, each Record.HasFields(valor, _))\n            in\n                if List.IsEmpty(chaves) then error \"Registro sem campo de texto reconhecido. Confira a coluna na origem.\"\n                else @ParaTexto(Record.Field(valor, chaves{0}))\n        else if Value.Is(valor, type list) then\n            if List.IsEmpty(valor) then null\n            else if List.Count(valor) = 1 then @ParaTexto(valor{0})\n            else error \"Esperada uma escolha única; foram encontrados vários valores.\"\n        else if Value.Is(valor, type table) then @ParaTexto(Table.ToRecords(valor))\n        else\n            let texto = Text.Trim(Text.Clean(Text.Replace(Text.From(valor, \"pt-BR\"), Character.FromNumber(160), \" \")))\n            in if texto = \"\" then null else texto,\n\n    Canonico = (valor as nullable text, opcoes as list) as nullable text =>\n        if valor = null then null\n        else let encontrados = List.Select(opcoes, each Text.Upper(_, \"pt-BR\") = Text.Upper(valor, \"pt-BR\"))\n        in if List.IsEmpty(encontrados) then valor else encontrados{0},\n\n    ParaInteiro = (valor as any) as nullable number =>\n        if valor = null or (Value.Is(valor, type text) and Text.Trim(valor) = \"\") then null\n        else let numero = Number.From(valor, \"pt-BR\")\n        in if numero = Number.RoundDown(numero) then Int64.From(numero)\n            else error \"ID deve ser um número inteiro.\",\n\n    ParaDataHora = (valor as any) as nullable datetime =>\n        if valor = null or (Value.Is(valor, type text) and Text.Trim(valor) = \"\") then null\n        else if Value.Is(valor, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(valor, -3))\n        else if Value.Is(valor, type datetime) or Value.Is(valor, type date) then\n            DateTime.From(valor)\n        else if Value.Is(valor, type text) then\n            let\n                texto = Text.Trim(valor),\n                tamanho = Text.Length(texto),\n                zonaExplicita = Text.EndsWith(Text.Upper(texto), \"Z\") or\n                    (tamanho >= 6 and List.Contains({\"+\", \"-\"}, Text.Middle(texto, tamanho - 6, 1)) and Text.Middle(texto, tamanho - 3, 1) = \":\")\n            in\n                if zonaExplicita then @ParaDataHora(DateTimeZone.FromText(texto, [Culture=\"pt-BR\"]))\n                else @ParaDataHora(DateTime.FromText(texto, [Culture=\"pt-BR\"]))\n        else error \"Valor de data não reconhecido. Confira a origem.\",\n\n    CamposTexto = {\"Title\", \"Description\", \"Requester\", \"Department\", \"Category\", \"Priority\", \"Status\", \"AssignedTo\"},\n    TextosLimpos = Table.TransformColumns(Selecionadas, List.Transform(CamposTexto, each {_, ParaTexto, type nullable text})),\n    Padronizadas = Table.TransformColumns(TextosLimpos, {\n        {\"Department\", each Canonico(_, {\"Produção\", \"Logística\", \"Recursos Humanos\", \"Financeiro\", \"Tecnologia da Informação\", \"Qualidade\", \"Administrativo\"}), type nullable text},\n        {\"Category\", each Canonico(_, {\"Suporte técnico\", \"Manutenção\", \"Infraestrutura\", \"Solicitação administrativa\", \"Problema operacional\"}), type nullable text},\n        {\"Priority\", each Canonico(_, {\"Baixa\", \"Média\", \"Alta\", \"Crítica\"}), type nullable text},\n        {\"Status\", each Canonico(_, {\"Aberto\", \"Em andamento\", \"Resolvido\"}), type nullable text}\n    }),\n    Tipadas = Table.TransformColumns(Padronizadas, {\n        {\"ID\", ParaInteiro, Int64.Type}, {\"SourceID\", ParaInteiro, Int64.Type},\n        {\"Created\", ParaDataHora, type nullable datetime},\n        {\"ResolvedAt\", ParaDataHora, type nullable datetime},\n        {\"SourceCreated\", ParaDataHora, type nullable datetime}\n    }),\n\n    // Preserva a criação real da lista e expõe a abertura efetiva para o DAX existente.\n    CriacaoSistema = Table.RenameColumns(Tipadas, {{\"Created\", \"SystemCreated\"}}),\n    AberturaEfetiva = Table.AddColumn(CriacaoSistema, \"Created\", each\n        if [SourceCreated] = null then [SystemCreated] else [SourceCreated], type nullable datetime),\n\n    Validacao = Table.AddColumn(AberturaEfetiva, \"RegistroValido\", each\n        [ID] <> null and [ID] > 0 and [Created] <> null and [SystemCreated] <> null and\n        List.AllTrue(List.Transform({[Title], [Description], [Requester]}, each _ <> null and _ <> \"\")) and\n        List.Contains({\"Produção\", \"Logística\", \"Recursos Humanos\", \"Financeiro\", \"Tecnologia da Informação\", \"Qualidade\", \"Administrativo\"}, [Department]) and\n        List.Contains({\"Suporte técnico\", \"Manutenção\", \"Infraestrutura\", \"Solicitação administrativa\", \"Problema operacional\"}, [Category]) and\n        List.Contains({\"Baixa\", \"Média\", \"Alta\", \"Crítica\"}, [Priority]) and\n        List.Contains({\"Aberto\", \"Em andamento\", \"Resolvido\"}, [Status]) and\n        (if [SourceID] = null then true else [SourceID] > 0 and [SourceCreated] <> null) and\n        (if [Status] = \"Resolvido\" then [ResolvedAt] <> null and [ResolvedAt] >= [Created] else [ResolvedAt] = null), type logical),\n    Invalidos = Table.SelectRows(Validacao, each not [RegistroValido]),\n    Historicos = Table.SelectRows(Validacao, each [SourceID] <> null),\n    Resultado = if Table.RowCount(Invalidos) > 0 then\n            error Error.Record(\"Dados inconsistentes\", \"Selecione a etapa Validacao e filtre RegistroValido = false. Corrija a origem antes de carregar.\", [IDs=List.FirstN(Invalidos[ID], 10)])\n        else if Table.RowCount(Table.Distinct(Validacao, {\"ID\"})) <> Table.RowCount(Validacao) then\n            error \"Há IDs duplicados. Nenhum registro foi excluído automaticamente.\"\n        else if Table.RowCount(Table.Distinct(Historicos, {\"SourceID\"})) <> Table.RowCount(Historicos) then\n            error \"Há SourceIDs duplicados na amostra importada. Confira a origem.\"\n        else Table.ReorderColumns(Validacao, {\"ID\", \"Title\", \"Description\", \"Requester\", \"Department\", \"Category\", \"Priority\", \"Status\", \"AssignedTo\", \"Created\", \"ResolvedAt\", \"SourceID\", \"SourceCreated\", \"SystemCreated\", \"RegistroValido\"})\nin\n    Resultado\n"
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "pSiteUrl",
+        "kind": "m",
+        "expression": "\"https://SEU_TENANT.sharepoint.com/SEU_SITE\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "pListId",
+        "kind": "m",
+        "expression": "\"ID_DA_LISTA_TICKETS\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

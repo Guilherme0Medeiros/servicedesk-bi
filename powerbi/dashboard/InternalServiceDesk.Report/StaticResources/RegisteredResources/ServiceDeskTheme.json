@@ -1,0 +1,32 @@
+{
+  "name": "Internal Service Desk",
+  "dataColors": [
+    "#2563EB",
+    "#14B8A6",
+    "#F59E0B",
+    "#8B5CF6",
+    "#EC4899",
+    "#64748B",
+    "#06B6D4"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1E3A5F",
+  "tableAccent": "#2563EB",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#475569"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1E3A5F"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 30,
+      "color": "#1E3A5F"
+    }
+  }
+}
