@@ -1,6 +1,6 @@
 # Relatório — Visão Operacional
 
-Situação: conexão Power BI/SharePoint confirmada pelo usuário. Consulta de limpeza adaptada; sua execução e as medidas ainda precisam ser validadas no Power BI. Nenhum PBIX final foi fornecido.
+Situação: consulta REST e cinco indicadores confirmados pelo usuário no Power BI, após correção das datas UTC. O relatório real foi inspecionado e um [projeto nativo de dashboard](dashboard/README.md) foi gerado com cinco cartões, cinco filtros e cinco gráficos. Os arquivos estruturais e o modelo passaram nas verificações locais; abertura, atualização e renderização da nova cópia ainda precisam ser conferidas no Desktop.
 
 A origem SharePoint já foi conectada ao Power Apps pelo usuário. Para levar essa mesma lista ao BI após a importação, siga a [normalização de SourceCreated e conferência da amostra](../docs/continuation.md). O CSV e as medidas existentes continuam sendo a referência. Use o Desktop local e não publique nesta etapa.
 

@@ -94,6 +94,7 @@ servicedesk-bi/
 - [Aplicativo Power Apps](powerapps/README.md)
 - [Integração e fórmulas do aplicativo](powerapps/INTEGRATION.md)
 - [Relatório Power BI](powerbi/README.md)
+- [Projeto nativo do dashboard](powerbi/dashboard/README.md)
 - [Indicadores de referência da amostra](data/expected_metrics.json)
 
 ## Reprodução dos dados
@@ -131,8 +132,11 @@ O arquivo gerado `data/setup-tickets-sharepoint.js` oferece prévia sem gravaç�
 - [x] Conexão inicial entre Power Apps e SharePoint.
 - [x] Geração do Canvas App e teste de cadastro com persistência.
 - [x] Criação automatizada das colunas e importação dos 150 chamados.
-- [ ] Personalização do aplicativo e validação completa das operações CRUD.
-- [ ] Construção e validação do dashboard Power BI.
+- [x] Interface Power Apps personalizada; cadastro, edição, resolução e reabertura validados.
+- [ ] Conclusão dos testes de pesquisa, filtros, obrigatórios e exclusão.
+- [x] Conexão Power BI, tratamento de datas UTC e conferência dos cinco indicadores.
+- [x] Geração do projeto PBIP/PBIR com gráficos e segmentações.
+- [ ] Validação visual e interativa do dashboard no Power BI Desktop.
 - [ ] Testes integrados e registro de evidências.
 - [ ] Automação com Power Automate, opcional após o MVP.
 
