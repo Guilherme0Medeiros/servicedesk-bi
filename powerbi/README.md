@@ -1,6 +1,6 @@
 # Relatório — Visão Operacional
 
-Situação: consulta REST e cinco indicadores confirmados pelo usuário no Power BI, após correção das datas UTC. O relatório real foi inspecionado e um [projeto nativo de dashboard](dashboard/README.md) foi gerado com cinco cartões, cinco filtros e cinco gráficos. Os arquivos estruturais e o modelo passaram nas verificações locais; abertura, atualização e renderização da nova cópia ainda precisam ser conferidas no Desktop.
+Situação: consulta REST e cinco indicadores confirmados pelo usuário no Power BI, após correção das datas UTC. O [projeto nativo de dashboard](dashboard/README.md) foi aberto e atualizado pelo autor, que apresentou uma captura real da renderização e confirmou os testes dos filtros. Os arquivos estruturais e o modelo também passaram nas verificações locais.
 
 A origem SharePoint já foi conectada ao Power Apps pelo usuário. Para levar essa mesma lista ao BI após a importação, siga a [normalização de SourceCreated e conferência da amostra](../docs/continuation.md). O CSV e as medidas existentes continuam sendo a referência. Use o Desktop local e não publique nesta etapa.
 

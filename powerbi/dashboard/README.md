@@ -32,7 +32,7 @@ Concluído localmente:
 - Expressões M dos parâmetros e da consulta aceitas pelo parser Microsoft Power Query.
 - Versão pública verificada sem a URL pessoal, ID da lista do autor ou credenciais de sessão.
 
-Pendente: abertura no Desktop, atualização do novo projeto, renderização, interações dos gráficos/segmentações e conferência dos indicadores após a atualização. Esses testes locais não substituem a execução real. Não há capturas fictícias ou afirmação de dashboard concluído.
+Confirmado pelo autor após essas verificações: abertura e atualização no Desktop, renderização dos visuais, valores dos cinco indicadores e testes das segmentações. Uma captura real da página foi apresentada na conversa. O arquivo de imagem ainda precisa ser incorporado ao repositório; nenhuma captura fictícia foi gerada.
 
 ## Valores de referência
 

@@ -1,5 +1,7 @@
 # Tela personalizada do aplicativo real
 
+**Validação funcional confirmada pelo autor:** código aplicado no Studio após as correções documentadas; cadastro, leitura, edição, pesquisa, filtros, campos obrigatórios, resolução, preservação da data, reabertura e exclusão com confirmação testados. Os trechos históricos de pendência abaixo registram a sequência de desenvolvimento. A exportação final `.msapp` e os arquivos de capturas ainda precisam ser adicionados após revisão.
+
 `ServiceDesk.paste.yaml` contém o contêiner ScreenContainer1 para **Colar código** no Power Apps Studio. Foi gerado a partir do arquivo real fornecido pelo autor, preservando a tela MainScreen1 e os nomes Form1/RecordsGallery1. Não é um `.msapp` nem um aplicativo importável por Arquivo → Abrir.
 
 ## Aplicar em uma única substituição

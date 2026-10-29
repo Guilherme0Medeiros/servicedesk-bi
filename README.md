@@ -2,7 +2,7 @@
 
 Sistema de gestão de chamados internos e análise de indicadores operacionais utilizando Microsoft Power Platform.
 
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/Status-MVP%20funcional-16A34A)
 ![Power Apps](https://img.shields.io/badge/Power%20Apps-742774)
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811)
 ![SharePoint](https://img.shields.io/badge/SharePoint-0078D4)
@@ -23,7 +23,7 @@ A solução propõe centralizar solicitações de diferentes departamentos, faci
 - Apoiar a tomada de decisão baseada em dados.
 - Explorar a integração entre ferramentas Microsoft Power Platform.
 
-## Funcionalidades previstas
+## Funcionalidades
 
 ### Gestão de chamados — Power Apps
 
@@ -33,6 +33,7 @@ A solução propõe centralizar solicitações de diferentes departamentos, faci
 - Pesquisa e filtragem de solicitações.
 - Validação de campos e informações.
 - Registro da data de resolução e tratamento de reaberturas.
+- Exclusão com confirmação.
 
 ### Gestão de dados — SharePoint
 
@@ -51,7 +52,7 @@ A solução propõe centralizar solicitações de diferentes departamentos, faci
 - Evolução mensal das solicitações.
 - Apoio à identificação de gargalos operacionais.
 
-## Arquitetura proposta
+## Arquitetura
 
 ```mermaid
 flowchart LR
@@ -63,7 +64,7 @@ flowchart LR
     F -->|Fonte alternativa| C
 ```
 
-O cadastro de um chamado pelo Power Apps e sua persistência na lista SharePoint já foram testados. A configuração automatizada da lista e a importação dos 150 chamados sintéticos foram executadas e conferidas pelo autor. A personalização completa do aplicativo e o dashboard permanecem em desenvolvimento.
+A lista foi configurada e carregada por automação. O aplicativo registra e atualiza chamados no SharePoint; o relatório importa esses registros e apresenta os indicadores operacionais. Cadastro, edição, resolução, reabertura, pesquisa, filtros e exclusão foram testados pelo autor, assim como os filtros e a atualização do dashboard.
 
 ## Tecnologias
 
@@ -122,29 +123,42 @@ Para gerar a automação de configuração e carga da lista na sessão SharePoin
 python scripts/build_sharepoint_setup.py
 ```
 
-O arquivo gerado `data/setup-tickets-sharepoint.js` oferece prévia sem gravação e execução com retomada por SourceID. Ele não publica aplicativos. A preparação das regras do Power Apps é reproduzida com `python scripts/build_powerapps_formulas.py`; essas fórmulas ainda exigem aplicação e validação no Studio.
+O arquivo gerado `data/setup-tickets-sharepoint.js` oferece prévia sem gravação e execução com retomada por SourceID. Ele não publica aplicativos. O [código da interface personalizada](powerapps/generated/README.md) foi aplicado e testado no Studio; os pacotes genéricos de fórmulas são referências que exigem adaptação aos controles de cada aplicativo.
 
-## Roadmap
+## Dashboard
 
-- [x] Definição da arquitetura e do modelo de dados.
-- [x] Geração e validação local dos dados sintéticos.
-- [x] Preparação dos arquivos para importação manual.
-- [x] Conexão inicial entre Power Apps e SharePoint.
-- [x] Geração do Canvas App e teste de cadastro com persistência.
-- [x] Criação automatizada das colunas e importação dos 150 chamados.
-- [x] Interface Power Apps personalizada; cadastro, edição, resolução e reabertura validados.
-- [ ] Conclusão dos testes de pesquisa, filtros, obrigatórios e exclusão.
-- [x] Conexão Power BI, tratamento de datas UTC e conferência dos cinco indicadores.
-- [x] Geração do projeto PBIP/PBIR com gráficos e segmentações.
-- [ ] Validação visual e interativa do dashboard no Power BI Desktop.
-- [ ] Testes integrados e registro de evidências.
-- [ ] Automação com Power Automate, opcional após o MVP.
+O [projeto Power BI](powerbi/dashboard/README.md) inclui uma página com cinco indicadores, cinco gráficos e filtros de período, departamento, categoria, prioridade e status. Abra o arquivo PBIP no Power BI Desktop e configure os parâmetros do seu SharePoint antes de atualizar os dados.
+
+As datas são obtidas em UTC pela API REST do SharePoint e normalizadas para UTC-3. A abertura histórica dos dados importados é preservada, evitando distorções de duração causadas pelo fuso regional da lista.
+
+Valores conferidos no cenário com a amostra de 150 registros e um chamado de teste em andamento:
+
+| Indicador | Valor |
+|---|---:|
+| Total de chamados | 151 |
+| Pendentes | 79 |
+| Resolvidos | 72 |
+| Taxa de resolução | 47,68% |
+| Tempo médio de resolução | 83,02 h |
+
+Os valores mudam conforme novos registros, alterações e filtros. A referência reproduzível dos 150 registros originais está em [expected_metrics.json](data/expected_metrics.json).
+
+## Validação
+
+| Área | Verificações realizadas |
+|---|---|
+| Power Apps / SharePoint | Cadastro, leitura, edição, obrigatórios, pesquisa, filtros e exclusão com confirmação |
+| Ciclo do chamado | Registro da resolução, preservação da data em edição e limpeza ao reabrir |
+| Power BI | Indicadores confrontados com a origem, segmentações, renderização e atualização |
+| Automação | Validação dos dados, retomada da importação e checagens de estrutura e referências |
+
+Os testes nas plataformas foram executados e confirmados pelo autor. As verificações locais automatizadas complementam esses testes. O projeto não inclui validação de carga ou homologação para uso em produção.
 
 ## Contexto do projeto
 
 Projeto desenvolvido para demonstrar competências em digitalização de processos, desenvolvimento low-code, Business Intelligence, integração de sistemas e análise de dados operacionais.
 
-Todos os dados de chamados utilizados são sintéticos. O projeto não possui vínculo com nenhuma empresa e encontra-se em desenvolvimento. As fórmulas Power Fx, a consulta Power Query e as medidas DAX disponíveis ainda precisam ser validadas nas respectivas plataformas.
+Todos os dados de chamados utilizados são sintéticos. O projeto não possui vínculo com nenhuma empresa. O MVP utiliza a conta educacional disponível e recursos nativos Microsoft; o acesso às plataformas depende das permissões e licenças de cada conta. Notificações com Power Automate ficam como evolução opcional.
 
 ## Autor
 
