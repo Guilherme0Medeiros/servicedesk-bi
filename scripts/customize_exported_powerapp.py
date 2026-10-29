@@ -82,7 +82,7 @@ def node(name, control, props, *, variant=None, children=None, extras=None):
 
 def dropdown(name, items, default, *, form=False):
     return node(name, "Classic/DropDown@2.3.1", {
-        "Items": items, "Default": default, "Value": '"Value"',
+        "Items": items, "Default": default,
         "AccessibleLabel": "Parent.DisplayName" if form else ('"Filtrar status"' if name == "SdFilterStatus" else '"Filtrar prioridade"'),
         "AllowEmptySelection": "true" if form else "false", "DisplayMode": "Parent.DisplayMode" if form else "If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)",
         "BorderColor": 'ColorValue("#CBD5E1")', "Color": 'ColorValue("#1E3A5F")',
@@ -191,8 +191,7 @@ def build(package, output=None):
     text = properties(text, "ConfirmDeleteButton1", {"Fill": 'ColorValue("#DC2626")', "OnSelect": 'IfError(Remove([@Tickets], selectedRecord); true, Notify("Não foi possível excluir o chamado.", NotificationType.Error); false, Refresh(Tickets); UpdateContext({CurrentItem: First([@Tickets]), itemSelected: false, editMode: false, newMode: false, deleteMode: false}); Notify("Chamado excluído.", NotificationType.Success); true)'})
     filters = node("SdFilters", "GroupContainer@1.5.0", {
         "LayoutDirection": "LayoutDirection.Vertical", "FillPortions": "0", "Height": "96",
-        "LayoutGap": "8", "LayoutMinWidth": "0", "DropShadow": "DropShadow.None",
-        "DisplayMode": "If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)"}, variant="AutoLayout", children=[
+        "LayoutGap": "8", "LayoutMinWidth": "0", "DropShadow": "DropShadow.None"}, variant="AutoLayout", children=[
             dropdown("SdFilterStatus", '["Todos", "Aberto", "Em andamento", "Resolvido"]', '"Todos"'),
             dropdown("SdFilterPriority", '["Todas", "Baixa", "Média", "Alta", "Crítica"]', '"Todas"')])
     lines, start, _, indent = bounds(text, "NewRecordButtonBarContainer1")

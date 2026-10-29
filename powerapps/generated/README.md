@@ -36,6 +36,8 @@ O campo de anexos foi retirado da interface por estar fora do MVP; anexos existe
 
 **Situação:** código gerado e checado estruturalmente. Compilação, aparência, delegação, cadastro e demais operações dessa personalização ainda não foram testados no Studio. Não há screenshot real nem exportação final do aplicativo personalizado.
 
+Na primeira tentativa, o Studio reportou PA2108 para DisplayMode no contêiner AutoLayout e Value como propriedade dos seis dropdowns. Essas entradas foram removidas do gerador e do arquivo de colagem; referências Power Fx a Selected.Value foram preservadas. Oito verificações estruturais locais passaram após a correção. Uma nova validação no Studio ainda é necessária.
+
 ## Reprodução
 
 ```powershell

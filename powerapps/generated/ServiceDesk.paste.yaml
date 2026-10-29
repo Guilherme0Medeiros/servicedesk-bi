@@ -153,8 +153,6 @@
                           =0
                         DropShadow: |-
                           =DropShadow.None
-                        DisplayMode: |-
-                          =If(newMode || editMode || deleteMode, DisplayMode.Disabled, DisplayMode.Edit)
                       Children:
                         - SdFilterStatus:
                             Control: Classic/DropDown@2.3.1
@@ -163,8 +161,6 @@
                                 =["Todos", "Aberto", "Em andamento", "Resolvido"]
                               Default: |-
                                 ="Todos"
-                              Value: |-
-                                ="Value"
                               AccessibleLabel: |-
                                 ="Filtrar status"
                               AllowEmptySelection: |-
@@ -200,8 +196,6 @@
                                 =["Todas", "Baixa", "Média", "Alta", "Crítica"]
                               Default: |-
                                 ="Todas"
-                              Value: |-
-                                ="Value"
                               AccessibleLabel: |-
                                 ="Filtrar prioridade"
                               AllowEmptySelection: |-
@@ -1003,8 +997,6 @@
                                             =Choices([@Tickets].Department)
                                           Default: |-
                                             =Parent.Default.Value
-                                          Value: |-
-                                            ="Value"
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1104,8 +1096,6 @@
                                             =Choices([@Tickets].Category)
                                           Default: |-
                                             =Parent.Default.Value
-                                          Value: |-
-                                            ="Value"
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1205,8 +1195,6 @@
                                             =Choices([@Tickets].Priority)
                                           Default: |-
                                             =Coalesce(Parent.Default.Value, "Média")
-                                          Value: |-
-                                            ="Value"
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1308,8 +1296,6 @@
                                             =Choices([@Tickets].Status)
                                           Default: |-
                                             =If(Form1.Mode = FormMode.New, "Aberto", Coalesce(Parent.Default.Value, "Aberto"))
-                                          Value: |-
-                                            ="Value"
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-

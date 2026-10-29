@@ -55,6 +55,17 @@ class GeneratedScreenTests(unittest.TestCase):
         referenced = set(re.findall(r'\b(Sd\w+)\.', self.text))
         self.assertTrue(referenced <= declared, referenced - declared)
 
+    def test_no_rejected_schema_properties(self):
+        # PA2108 reportado pelo Studio real: Value não é propriedade de dropdown
+        # no schema de colagem, e AutoLayout não aceita DisplayMode.
+        for name in ['SdFilterStatus', 'SdFilterPriority', 'SdDepartment', 'SdCategory', 'SdPriority', 'SdStatus']:
+            control = block(self.text, name)
+            self.assertNotRegex(control, r'(?m)^      Value:')
+            self.assertIn('Items:', control)
+        filters = block(self.text, 'SdFilters').split('    Children:')[0]
+        self.assertNotIn('DisplayMode:', filters)
+        self.assertIn('SdStatus.Selected.Value', self.text)
+
 
 if __name__ == '__main__':
     unittest.main()
