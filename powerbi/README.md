@@ -1,56 +1,37 @@
 # Relatório — Visão Operacional
 
-Situação: consulta REST e cinco indicadores confirmados pelo usuário no Power BI, após correção das datas UTC. O [projeto nativo de dashboard](dashboard/README.md) foi aberto e atualizado pelo autor, que apresentou uma captura real da renderização e confirmou os testes dos filtros. Os arquivos estruturais e o modelo também passaram nas verificações locais.
+Dashboard operacional conectado à lista Tickets do SharePoint. O autor confirmou atualização, renderização, indicadores e filtros no Power BI Desktop.
 
-A origem SharePoint já foi conectada ao Power Apps pelo usuário. Para levar essa mesma lista ao BI após a importação, siga a [normalização de SourceCreated e conferência da amostra](../docs/continuation.md). O CSV e as medidas existentes continuam sendo a referência. Use o Desktop local e não publique nesta etapa.
+![Dashboard com cinco indicadores e cinco gráficos](../assets/screenshots/dashboard.png)
 
-## Origem principal — SharePoint
+## Abrir o projeto
 
-Use `tickets-sharepoint.pq` na consulta chamada **Tickets**. A versão atual usa uma única origem Web na API REST oficial da mesma lista SharePoint, identificada pelo mesmo Id. Preencha SiteUrl e ListId com os valores da conexão que já funcionou. A cópia local `.local/powerbi/Tickets.pq` já foi preenchida para o autor; a URL pessoal permanece fora do GitHub.
+Abra [dashboard/InternalServiceDesk.pbip](dashboard/InternalServiceDesk.pbip) no Power BI Desktop e configure os parâmetros pSiteUrl e pListId para a sua lista. Autentique a origem Web com **Conta organizacional** e atualize. O [guia do dashboard](dashboard/README.md) descreve o projeto PBIP/PBIR, a validação e sua reprodução.
 
-A consulta seleciona somente as colunas do projeto, converte Título/Criado para Title/Created, trata escolhas simples sem expandir registros em novas linhas, limpa textos, padroniza maiúsculas/minúsculas de opções e aplica os tipos. Valores de escolha desconhecidos não são substituídos silenciosamente.
+O projeto público contém definições do relatório e do modelo, sem credenciais, URL pessoal do autor ou dados em cache. A exportação final `.pbix` ainda não está incluída.
 
-`SystemCreated` preserva a inserção real no SharePoint. `Created` usa SourceCreated nos chamados importados e a data de sistema nos demais; as medidas DAX existentes continuam compatíveis. ID é o ID real da lista e SourceID identifica a amostra original.
+## Tratamento dos dados
 
-Todos os campos e datas são lidos juntos pela API REST oficial do mesmo site, com paginação. Não há junção entre conectores. Isso evita datas regionais sem zona e a combinação de fontes que gerou Formula.Firewall na tentativa anterior. A conversão para UTC-3 é aplicada depois, igualmente em todas as datas. Confira SourceID 1 (11/07/2026 20:49), SourceID 2 (23 horas entre abertura e resolução) e SourceID 132 (63 horas).
+[tickets-sharepoint.pq](tickets-sharepoint.pq) utiliza uma única origem Web na API REST oficial do SharePoint, com paginação e seleção das colunas necessárias. Para utilizá-la separadamente, crie a consulta **Tickets** e configure SiteUrl e ListId no Editor Avançado.
 
-O autor confirmou total de 151 registros e os cartões de status no relatório. Na investigação local do modelo aberto, 72 resolvidos produziram 83,0023148148 h: apenas SourceID 132 diferia do CSV, com 62 h em vez de 63 h. A abertura estava deslocada 4 horas e a resolução 5 horas em relação à amostra, compatível com conversão regional que atravessa mudança de horário de verão. A consulta passou a buscar os instantes UTC para corrigir a origem, sem adicionar compensações artificiais às medidas DAX.
+- Limpa textos e padroniza escolhas conhecidas.
+- Aplica tipos e verifica campos obrigatórios, opções, duplicidades e datas.
+- Preserva a inserção da lista em SystemCreated e utiliza SourceCreated como abertura histórica quando disponível.
+- Lê os instantes em UTC e converte todas as datas para UTC-3, evitando distorções de duração pelo fuso regional.
+- Mantém erros de integridade visíveis, sem descartar registros silenciosamente.
 
-Ao aplicar a versão com REST, o Power BI pode pedir credenciais para a origem Web do SharePoint: selecione Conta organizacional e o mesmo site. Se solicitar nível de privacidade, use Organizacional; não desative verificações de privacidade. A versão com fonte única passou no parser oficial Microsoft Power Query; execução, autenticação e indicadores ainda exigem confirmação no Power BI do autor.
+Use privacidade **Organizacional** para a origem da conta. Não é necessário combinar conectores ou desativar a verificação de privacidade.
 
-No Editor Avançado, substitua a consulta inteira; clique em Concluído e confira o resultado antes de Fechar e aplicar. Se surgir erro de integridade, selecione a etapa **Validacao** e filtre RegistroValido = false para localizar os itens. Não remova registros para esconder inconsistências. Erros de conversão permanecem visíveis na etapa Tipadas. Falta de colunas gera mensagem com os nomes ausentes.
+![Colunas selecionadas e tipadas no Power Query](../assets/screenshots/power-query.png)
 
-Para conferir os indicadores históricos contra o JSON, filtre SourceID não vazio e confirme exatamente 150 registros antes de comparar. Sem esse filtro, o chamado de teste do aplicativo deve entrar na contagem. Sua situação atual também afeta os totais.
+## Indicadores e filtros
 
-A versão inicial foi carregada pelo autor; o agente consultou o modelo local em modo somente leitura para investigar a divergência de duração. A versão corrigida com datas UTC ainda não foi executada no motor M. A confirmação será registrada após atualização e conferência no Power BI do autor.
+As cinco medidas usadas no dashboard estão em [measures.dax](measures.dax): total, pendentes, resolvidos, taxa de resolução e tempo médio de resolução em horas. Taxas usam percentual e durações usam duas casas decimais. As medidas respeitam as segmentações; a duração fica em branco quando não existem resoluções elegíveis.
 
-## Importar o CSV
+O relatório possui gráficos por departamento, categoria, prioridade e status, além da evolução mensal. Os filtros são período, departamento, categoria, prioridade e status.
 
-1. Abra Power BI Desktop → **Obter dados → Texto/CSV** → `data/tickets.csv`.
-2. Confira UTF-8 e delimitador vírgula; clique em **Transformar dados**.
-3. No Power Query, renomeie a consulta para `Tickets`. Em **Página Inicial → Editor Avançado**, substitua a consulta pelo conteúdo de `tickets-csv.pq` e ajuste o caminho absoluto do CSV.
-4. Confira os tipos: ID inteiro, Created e ResolvedAt data/hora, demais campos texto. `RegistroValido` deve ser verdadeiro para todas as linhas. Erros de conversão exigem correção da origem, sem excluir registros silenciosamente.
-5. Use **Fechar e aplicar**.
-6. Em **Modelagem → Nova medida**, adicione cada medida de `measures.dax` separadamente. Formate taxa como percentual e duração como decimal com duas casas. As fórmulas usam vírgulas; se o editor estiver configurado para separadores DAX localizados, adapte os separadores.
+Com os 150 registros importados e um chamado de teste em andamento, foram conferidos **151 chamados, 79 pendentes, 72 resolvidos, 47,68% e 83,02 h**. Para comparar apenas a amostra original com [expected_metrics.json](../data/expected_metrics.json), filtre SourceID preenchido e confirme 150 registros.
 
-## Montar a página
+## Fonte alternativa — CSV
 
-Nome: **Visão Operacional**. Fundo `#F4F6F8`, título `#1E3A5F`, cartões brancos. Priorize legibilidade em uma página 16:9.
-
-- Cartões superiores: Total de chamados, Chamados pendentes, Chamados resolvidos, Taxa de resolução, Tempo médio de resolução (h).
-- Barras horizontais: Department / Total de chamados; Category / Total de chamados.
-- Colunas: Priority / Total de chamados; Status / Total de chamados.
-- Linha: Created por ano e mês / Total de chamados. Ordene cronologicamente; use a hierarquia de data até mês, incluindo ano.
-- Segmentações: Created (intervalo), Department, Category, Priority e Status.
-
-As medidas de status usam `KEEPFILTERS`: respeitam o filtro escolhido. Ao selecionar somente Aberto, resolvidos fica zero. Duração fica em branco quando não há resolução elegível.
-
-Sem filtros, compare os cartões com `data/expected_metrics.json`. Verifique também os totais por departamento e mês. Só depois salve como `powerbi/dashboard.pbix`.
-
-## Trocar para SharePoint
-
-Use **Obter dados → Mais → Lista do SharePoint Online**, informe a URL do site (não a URL da lista), autentique com a conta organizacional e selecione `Tickets`. Confira a expansão dos campos de escolha quando necessário, nomes e tipos antes de reutilizar as medidas. Não una as duas bases sem uma regra explícita de identificação.
-
-Compare os horários retornados pelo conector com a lista: a apresentação de fuso pode variar. Normalize Created e ResolvedAt para o mesmo referencial antes de calcular durações.
-
-[Referência Microsoft: conexão com SharePoint](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-sharepoint-online-list).
+Para explorar a amostra sem acesso à lista, utilize [tickets-csv.pq](tickets-csv.pq), ajustando o caminho de [tickets.csv](../data/tickets.csv). Essa consulta é uma alternativa de origem, não deve ser somada aos registros da lista. Mantenha o nome Tickets para reutilizar as medidas.

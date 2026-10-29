@@ -4,29 +4,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from build_powerapps_formulas import FORMULAS, ROOT, localize
-from inspect_msapp import inspect
-
-
-class FormulaTests(unittest.TestCase):
-    def test_separators_preserve_literals(self):
-        self.assertEqual(localize('Notify("a,b;c", NotificationType.Success); Refresh(Tickets)'),
-                         'Notify("a,b;c"; NotificationType.Success);; Refresh(Tickets)')
-
-    def test_escaped_quotes(self):
-        self.assertEqual(localize('If(true, "Ele disse ""sim,não;""", "")'),
-                         'If(true; "Ele disse ""sim,não;"""; "")')
-
-    def test_unterminated_literal_is_rejected(self):
-        with self.assertRaises(ValueError):
-            localize('Notify("aberto,')
-
-    def test_targets_are_unique_and_lifecycle_present(self):
-        targets = [(control, prop) for control, prop, _ in FORMULAS]
-        self.assertEqual(len(targets), len(set(targets)))
-        formulas = {(control, prop): formula for control, prop, formula in FORMULAS}
-        self.assertIn('Coalesce(EditForm1.Item.ResolvedAt, Now())', formulas['ResolvedAt_DataCard', 'Update'])
-        self.assertIn('Blank()', formulas['ResolvedAt_DataCard', 'Update'])
+from inspect_msapp import ROOT, inspect
 
 
 class InspectionTests(unittest.TestCase):

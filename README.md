@@ -14,6 +14,35 @@ O Internal Service Desk é um projeto independente de portfólio voltado à digi
 
 A solução propõe centralizar solicitações de diferentes departamentos, facilitar o acompanhamento de chamados e disponibilizar indicadores gerenciais para apoiar a tomada de decisão e a melhoria contínua dos processos operacionais.
 
+## Demonstração
+
+### Dashboard operacional — Power BI
+
+Indicadores, evolução mensal e distribuição dos chamados, com filtros por período, departamento, categoria, prioridade e status.
+
+![Dashboard operacional com indicadores e gráficos dos chamados](assets/screenshots/dashboard.png)
+
+### Gestão de chamados — Power Apps
+
+Pesquisa, listagem e consulta dos detalhes dos chamados integrados ao SharePoint.
+
+![Aplicativo Power Apps com a lista e os detalhes de um chamado](assets/screenshots/powerapps-overview.png)
+
+<details>
+<summary>Ver filtragem do aplicativo e tratamento no Power Query</summary>
+
+Chamados filtrados por status **Aberto** e prioridade **Alta**:
+
+![Aplicativo com filtros de status e prioridade aplicados](assets/screenshots/powerapps-filters.png)
+
+Seleção, limpeza e tipagem das colunas no Power Query:
+
+![Prévia dos dados fictícios tratados no Power Query](assets/screenshots/power-query.png)
+
+</details>
+
+As capturas mostram a execução real do projeto com dados fictícios.
+
 ## Objetivos
 
 - Digitalizar e centralizar solicitações internas.
@@ -83,9 +112,10 @@ A lista foi configurada e carregada por automação. O aplicativo registra e atu
 
 ```text
 servicedesk-bi/
+├── assets/screenshots/     # Capturas reais do aplicativo e do dashboard
 ├── data/                  # Dados sintéticos e indicadores de referência
 ├── scripts/               # Geração, validação e preparação para importação
-├── powerapps/             # Documentação e fórmulas Power Fx
+├── powerapps/             # Código da interface e documentação do aplicativo
 ├── powerbi/               # Consulta Power Query e medidas DAX
 └── README.md
 ```
@@ -123,7 +153,7 @@ Para gerar a automação de configuração e carga da lista na sessão SharePoin
 python scripts/build_sharepoint_setup.py
 ```
 
-O arquivo gerado `data/setup-tickets-sharepoint.js` oferece prévia sem gravação e execução com retomada por SourceID. Ele não publica aplicativos. O [código da interface personalizada](powerapps/generated/README.md) foi aplicado e testado no Studio; os pacotes genéricos de fórmulas são referências que exigem adaptação aos controles de cada aplicativo.
+O arquivo gerado `data/setup-tickets-sharepoint.js` oferece prévia sem gravação e execução com retomada por SourceID. Ele não publica aplicativos. O [código da interface personalizada](powerapps/generated/README.md) contém os controles e as fórmulas Power Fx aplicados e testados no Studio.
 
 ## Dashboard
 

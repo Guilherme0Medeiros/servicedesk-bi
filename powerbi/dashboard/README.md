@@ -32,7 +32,7 @@ Concluído localmente:
 - Expressões M dos parâmetros e da consulta aceitas pelo parser Microsoft Power Query.
 - Versão pública verificada sem a URL pessoal, ID da lista do autor ou credenciais de sessão.
 
-Confirmado pelo autor após essas verificações: abertura e atualização no Desktop, renderização dos visuais, valores dos cinco indicadores e testes das segmentações. Uma captura real da página foi apresentada na conversa. O arquivo de imagem ainda precisa ser incorporado ao repositório; nenhuma captura fictícia foi gerada.
+Confirmado pelo autor após essas verificações: abertura e atualização no Desktop, renderização dos visuais, valores dos cinco indicadores e testes das segmentações. A [captura real do dashboard](../../assets/screenshots/dashboard.png) está incluída no repositório.
 
 ## Valores de referência
 
