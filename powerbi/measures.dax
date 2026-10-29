@@ -1,0 +1,20 @@
+// Criar cada medida separadamente na tabela Tickets.
+Total de chamados = COALESCE(COUNTROWS(Tickets), 0)
+
+Chamados abertos = CALCULATE([Total de chamados], KEEPFILTERS(Tickets[Status] = "Aberto"))
+
+Chamados em andamento = CALCULATE([Total de chamados], KEEPFILTERS(Tickets[Status] = "Em andamento"))
+
+Chamados resolvidos = CALCULATE([Total de chamados], KEEPFILTERS(Tickets[Status] = "Resolvido"))
+
+Chamados pendentes = [Chamados abertos] + [Chamados em andamento]
+
+Taxa de resolução = DIVIDE([Chamados resolvidos], [Total de chamados], 0)
+
+Tempo médio de resolução (h) =
+AVERAGEX(
+    FILTER(Tickets, Tickets[Status] = "Resolvido" && NOT ISBLANK(Tickets[ResolvedAt]) && Tickets[ResolvedAt] >= Tickets[Created]),
+    (Tickets[ResolvedAt] - Tickets[Created]) * 24
+)
+
+Chamados críticos = CALCULATE([Total de chamados], KEEPFILTERS(Tickets[Priority] = "Crítica"))
