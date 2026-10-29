@@ -12,13 +12,17 @@ A consulta seleciona somente as colunas do projeto, converte Título/Criado para
 
 `SystemCreated` preserva a inserção real no SharePoint. `Created` usa SourceCreated nos chamados importados e a data de sistema nos demais; as medidas DAX existentes continuam compatíveis. ID é o ID real da lista e SourceID identifica a amostra original.
 
-Datas com zona explícita são normalizadas para UTC-3. Datas sem zona são preservadas por padrão, para evitar aplicar deslocamento duas vezes. Se o conector retornar datas UTC sem zona, ative DatasSemFusoSaoUTC. Confira SourceID 1 (11/07/2026 20:49 no horário fictício da amostra) e SourceID 2 (23 horas entre abertura e resolução) antes de montar os visuais.
+As datas são lidas pela API REST oficial do mesmo site, em UTC, e unidas por ID à conexão SharePoint 2.0. Isso evita usar datas regionais sem zona que o conector pode devolver. A conversão para UTC-3 é aplicada depois, igualmente em todas as datas. Confira SourceID 1 (11/07/2026 20:49), SourceID 2 (23 horas entre abertura e resolução) e SourceID 132 (63 horas).
+
+O autor confirmou total de 151 registros e os cartões de status no relatório. Na investigação local do modelo aberto, 72 resolvidos produziram 83,0023148148 h: apenas SourceID 132 diferia do CSV, com 62 h em vez de 63 h. A abertura estava deslocada 4 horas e a resolução 5 horas em relação à amostra, compatível com conversão regional que atravessa mudança de horário de verão. A consulta passou a buscar os instantes UTC para corrigir a origem, sem adicionar compensações artificiais às medidas DAX.
+
+Ao aplicar a versão com REST, o Power BI pode pedir credenciais também para a origem Web do mesmo SharePoint: selecione Conta organizacional e o mesmo site. Se solicitar nível de privacidade, use Organizacional para as duas origens; não desative verificações de privacidade. A correção ainda exige atualização e conferência no Power BI do autor.
 
 No Editor Avançado, substitua a consulta inteira; clique em Concluído e confira o resultado antes de Fechar e aplicar. Se surgir erro de integridade, selecione a etapa **Validacao** e filtre RegistroValido = false para localizar os itens. Não remova registros para esconder inconsistências. Erros de conversão permanecem visíveis na etapa Tipadas. Falta de colunas gera mensagem com os nomes ausentes.
 
 Para conferir os indicadores históricos contra o JSON, filtre SourceID não vazio e confirme exatamente 150 registros antes de comparar. Sem esse filtro, o chamado de teste do aplicativo deve entrar na contagem. Sua situação atual também afeta os totais.
 
-A consulta foi revisada localmente, mas não executada no motor M nem no tenant pelo agente. A confirmação de carregamento será registrada após o teste no Power BI do autor.
+A versão inicial foi carregada pelo autor; o agente consultou o modelo local em modo somente leitura para investigar a divergência de duração. A versão corrigida com datas UTC ainda não foi executada no motor M. A confirmação será registrada após atualização e conferência no Power BI do autor.
 
 ## Importar o CSV
 

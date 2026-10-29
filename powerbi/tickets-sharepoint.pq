@@ -3,12 +3,29 @@
 let
     SiteUrl = "https://SEU_TENANT.sharepoint.com/SEU_SITE",
     ListId = "ID_DA_LISTA_TICKETS",
-    // Datas com fuso explícito são convertidas para São Paulo (UTC-3).
-    // Datas sem fuso são preservadas. Ative somente se o conector as devolver em UTC.
-    DatasSemFusoSaoUTC = false,
-
     Fonte = SharePoint.Tables(SiteUrl, [Implementation="2.0", ViewMode="All"]),
     Lista = Fonte{[Id=ListId]}[Items],
+
+    // O conector 2.0 pode aplicar o fuso regional e perder a informação de zona.
+    // Lê apenas as datas pela API REST oficial, que fornece os instantes UTC.
+    // Mantém os demais campos e a navegação da conexão SharePoint original.
+    LerDatasUTC = (parametros as record) as list =>
+        let
+            pagina = Json.Document(Web.Contents(SiteUrl, [
+                RelativePath="_api/web/lists(guid'" & ListId & "')/items",
+                Query=parametros,
+                Headers=[Accept="application/json;odata=nometadata"]
+            ])),
+            registros = pagina[value],
+            proxima = Record.FieldOrDefault(pagina, "odata.nextLink", Record.FieldOrDefault(pagina, "@odata.nextLink", null))
+        in List.Combine({registros, if proxima = null then {} else @LerDatasUTC(Uri.Parts(proxima)[Query])}),
+    RegistrosUTC = LerDatasUTC([#"$select"="Id,Created,ResolvedAt,SourceCreated", #"$top"="5000"]),
+    DatasUTC = Table.FromRecords(List.Transform(RegistrosUTC, each [
+        ID=Int64.From(Record.Field(_, "Id")),
+        Created=Record.Field(_, "Created"),
+        ResolvedAt=Record.FieldOrDefault(_, "ResolvedAt", null),
+        SourceCreated=Record.FieldOrDefault(_, "SourceCreated", null)
+    ]), type table [ID=number, Created=nullable text, ResolvedAt=nullable text, SourceCreated=nullable text]),
 
     // O conector 2.0 pode retornar os nomes de exibição em português.
     NomesNormalizados = List.Accumulate(
@@ -56,8 +73,7 @@ let
         if valor = null or (Value.Is(valor, type text) and Text.Trim(valor) = "") then null
         else if Value.Is(valor, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(valor, -3))
         else if Value.Is(valor, type datetime) or Value.Is(valor, type date) then
-            if DatasSemFusoSaoUTC then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTime.AddZone(DateTime.From(valor), 0), -3))
-            else DateTime.From(valor)
+            DateTime.From(valor)
         else if Value.Is(valor, type text) then
             let
                 texto = Text.Trim(valor),
@@ -70,7 +86,13 @@ let
         else error "Valor de data não reconhecido. Confira a origem.",
 
     CamposTexto = {"Title", "Description", "Requester", "Department", "Category", "Priority", "Status", "AssignedTo"},
-    TextosLimpos = Table.TransformColumns(Selecionadas, List.Transform(CamposTexto, each {_, ParaTexto, type nullable text})),
+    ChavesTipadas = Table.TransformColumns(Selecionadas, {{"ID", ParaInteiro, Int64.Type}}),
+    SemDatasRegionais = Table.RemoveColumns(ChavesTipadas, {"Created", "ResolvedAt", "SourceCreated"}),
+    JuncaoDatas = Table.NestedJoin(SemDatasRegionais, {"ID"}, DatasUTC, {"ID"}, "DatasOriginaisUTC", JoinKind.LeftOuter),
+    DatasConferidas = if List.AllTrue(List.Transform(JuncaoDatas[DatasOriginaisUTC], each Table.RowCount(_) = 1)) then JuncaoDatas
+        else error "Não foi possível localizar uma única linha de datas UTC para cada chamado. Atualize novamente e confira a lista.",
+    ComDatasUTC = Table.ExpandTableColumn(DatasConferidas, "DatasOriginaisUTC", {"Created", "ResolvedAt", "SourceCreated"}),
+    TextosLimpos = Table.TransformColumns(ComDatasUTC, List.Transform(CamposTexto, each {_, ParaTexto, type nullable text})),
     Padronizadas = Table.TransformColumns(TextosLimpos, {
         {"Department", each Canonico(_, {"Produção", "Logística", "Recursos Humanos", "Financeiro", "Tecnologia da Informação", "Qualidade", "Administrativo"}), type nullable text},
         {"Category", each Canonico(_, {"Suporte técnico", "Manutenção", "Infraestrutura", "Solicitação administrativa", "Problema operacional"}), type nullable text},
