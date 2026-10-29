@@ -38,6 +38,8 @@ O campo de anexos foi retirado da interface por estar fora do MVP; anexos existe
 
 Na primeira tentativa, o Studio reportou PA2108 para DisplayMode no contêiner AutoLayout e Value como propriedade dos seis dropdowns. Essas entradas foram removidas do gerador e do arquivo de colagem; referências Power Fx a Selected.Value foram preservadas. Oito verificações estruturais locais passaram após a correção. Uma nova validação no Studio ainda é necessária.
 
+Após a colagem, o autor mostrou a interface real e erros de fórmula: leitura não reconhecida de Form1.Item, incompatibilidade de selectedRecord em edição/exclusão e Coalesce no padrão de prioridade. A nova versão usa RecordsGallery1.Selected no cabeçalho, formulário, edição/exclusão e preservação da resolução. Os padrões das escolhas leem o Value do campo no registro selecionado, sem Coalesce de Parent.Default.Value. Nove checagens estruturais locais passaram; nova validação das fórmulas no Studio e testes funcionais permanecem pendentes.
+
 ## Reprodução
 
 ```powershell

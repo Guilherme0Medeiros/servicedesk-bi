@@ -96,7 +96,8 @@ def dropdown(name, items, default, *, form=False):
 def card(field, label, index, *, kind="text", required=True):
     control = "Sd" + field
     if kind == "choice":
-        default = 'If(Form1.Mode = FormMode.New, "Aberto", Coalesce(Parent.Default.Value, "Aberto"))' if field == "Status" else 'Coalesce(Parent.Default.Value, "Média")' if field == "Priority" else 'Parent.Default.Value'
+        new_default = '"Aberto"' if field == "Status" else '"Média"' if field == "Priority" else 'Blank()'
+        default = f'If(Form1.Mode = FormMode.New, {new_default}, RecordsGallery1.Selected.{field}.Value)'
         input_control = dropdown(control, f"Choices([@Tickets].{field})", default, form=True)
         update = f"{control}.Selected"
         if field == "Status":
@@ -106,7 +107,7 @@ def card(field, label, index, *, kind="text", required=True):
         input_control = node(control, "Label@2.5.1", {
             "Text": 'If(IsBlank(Parent.Default), "Ainda não resolvido", Text(Parent.Default, "dd/mm/yyyy hh:mm"))',
             "Width": "Parent.Width - 48", "X": "24", "Y": "40", "Height": "40", "Size": "11"})
-        update = 'If(Form1.Mode = FormMode.New, Blank(), SdStatus.Selected.Value = "Resolvido", Coalesce(Form1.Item.ResolvedAt, Now()), Blank())'
+        update = 'If(Form1.Mode = FormMode.New, Blank(), SdStatus.Selected.Value = "Resolvido", Coalesce(RecordsGallery1.Selected.ResolvedAt, Now()), Blank())'
         variant = "ClassicDateTimeEdit"
     else:
         input_control = node(control, "Classic/TextInput@2.3.2", {
@@ -166,11 +167,11 @@ def build(package, output=None):
     text = properties(text, "Subtitle1", {"Text": '"#" & Text(ThisItem.ID) & " · " & ThisItem.Department.Value', "Size": "10"})
     text = properties(text, "Body1", {"Text": f'ThisItem.Status.Value & " · " & ThisItem.Priority.Value & Char(10) & Text(Coalesce(ThisItem.SourceCreated, ThisItem.{ref(created)}), "dd/mm/yyyy hh:mm")',
                                          "Height": "44", "Size": "10", "Color": 'If(ThisItem.Priority.Value = "Crítica", ColorValue("#DC2626"), ColorValue("#475569"))'})
-    text = properties(text, "SelectedRecordTitle1", {"Text": f'If(newMode, "Novo chamado", "#" & Text(Form1.Item.ID) & " · " & Form1.Item.{ref(title)})'})
+    text = properties(text, "SelectedRecordTitle1", {"Text": f'If(newMode, "Novo chamado", "#" & Text(RecordsGallery1.Selected.ID) & " · " & RecordsGallery1.Selected.{ref(title)})'})
     text = properties(text, "SubmitFormButton1", {"OnSelect": 'If(Form1.Valid && !IsBlank(Trim(DataCardValue1.Text)) && !IsBlank(Trim(SdDescription.Text)) && !IsBlank(Trim(SdRequester.Text)), SubmitForm(Form1), Notify("Preencha os campos obrigatórios.", NotificationType.Error))', "Tooltip": '"Salvar chamado"'})
-    text = properties(text, "EditIconButton1", {"OnSelect": "UpdateContext({editMode: true, newMode: false, selectedRecord: Form1.Item}); EditForm(Form1)"})
-    text = properties(text, "DeleteIconButton1", {"OnSelect": "UpdateContext({deleteMode: true, deleteCancelled: false, selectedRecord: Form1.Item})"})
-    text = properties(text, "Form1", {"NumberOfColumns": "1", "Item": "If(newMode, Defaults([@Tickets]), Coalesce(CurrentItem, RecordsGallery1.Selected))",
+    text = properties(text, "EditIconButton1", {"OnSelect": "UpdateContext({editMode: true, newMode: false, selectedRecord: RecordsGallery1.Selected}); EditForm(Form1)"})
+    text = properties(text, "DeleteIconButton1", {"OnSelect": "UpdateContext({deleteMode: true, deleteCancelled: false, selectedRecord: RecordsGallery1.Selected})"})
+    text = properties(text, "Form1", {"NumberOfColumns": "1", "Item": "RecordsGallery1.Selected",
         "OnSuccess": 'Refresh(Tickets); UpdateContext({CurrentItem: Self.LastSubmit, editMode: false, newMode: false, itemSelected: true}); Notify("Chamado salvo com sucesso.", NotificationType.Success)',
         "OnFailure": 'Notify("Não foi possível salvar. " & Self.Error, NotificationType.Error)'})
     title_card = next(name for name in re.findall(r"- ([^:]+):", block(text, "Form1")) if name.endswith("_DataCard1") and name.startswith(title))

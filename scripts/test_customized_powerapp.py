@@ -33,7 +33,7 @@ class GeneratedScreenTests(unittest.TestCase):
     def test_uses_actual_names_and_lifecycle(self):
         self.assertNotIn('BrowseGallery1', self.text)
         self.assertNotIn('EditForm1', self.text)
-        self.assertIn('Coalesce(Form1.Item.ResolvedAt, Now())', self.text)
+        self.assertIn('Coalesce(RecordsGallery1.Selected.ResolvedAt, Now())', self.text)
         self.assertIn('Form1.Mode = FormMode.New, Blank()', self.text)
         self.assertIn("StartsWith('Título', SearchInput1.Text)", self.text)
         self.assertIn("Coalesce(ThisItem.SourceCreated, ThisItem.'Criado')", self.text)
@@ -65,6 +65,14 @@ class GeneratedScreenTests(unittest.TestCase):
         filters = block(self.text, 'SdFilters').split('    Children:')[0]
         self.assertNotIn('DisplayMode:', filters)
         self.assertIn('SdStatus.Selected.Value', self.text)
+
+    def test_no_readback_of_form_item_or_ambiguous_choice_defaults(self):
+        self.assertNotIn('Form1.Item', self.text)
+        self.assertNotIn('Parent.Default.Value', self.text)
+        for name in ['EditIconButton1', 'DeleteIconButton1']:
+            self.assertIn('selectedRecord: RecordsGallery1.Selected', block(self.text, name))
+        for field in ['Department', 'Category', 'Priority', 'Status']:
+            self.assertIn(f'RecordsGallery1.Selected.{field}.Value', block(self.text, 'Sd' + field))
 
 
 if __name__ == '__main__':

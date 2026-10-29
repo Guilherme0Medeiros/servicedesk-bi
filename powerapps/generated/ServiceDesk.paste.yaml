@@ -496,7 +496,7 @@
                               FontWeight: =FontWeight.Semibold
                               PaddingLeft: =30
                               Text: |-
-                                =If(newMode, "Novo chamado", "#" & Text(Form1.Item.ID) & " · " & Form1.Item.'Título')
+                                =If(newMode, "Novo chamado", "#" & Text(RecordsGallery1.Selected.ID) & " · " & RecordsGallery1.Selected.'Título')
                         - SubmitFormButton1:
                             Control: Classic/Icon@2.5.0
                             Properties:
@@ -566,7 +566,7 @@
                               HoverFill: =RGBA(0, 0, 0, 0)
                               Icon: =Icon.Edit
                               OnSelect: |-
-                                =UpdateContext({editMode: true, newMode: false, selectedRecord: Form1.Item}); EditForm(Form1)
+                                =UpdateContext({editMode: true, newMode: false, selectedRecord: RecordsGallery1.Selected}); EditForm(Form1)
                               PaddingBottom: =12
                               PaddingLeft: =12
                               PaddingRight: =12
@@ -592,7 +592,7 @@
                               HoverFill: =RGBA(0, 0, 0, 0)
                               Icon: =Icon.Trash
                               OnSelect: |-
-                                =UpdateContext({deleteMode: true, deleteCancelled: false, selectedRecord: Form1.Item})
+                                =UpdateContext({deleteMode: true, deleteCancelled: false, selectedRecord: RecordsGallery1.Selected})
                               PaddingBottom: =12
                               PaddingLeft: =12
                               PaddingRight: =12
@@ -619,7 +619,7 @@
                               DataSource: =[@Tickets]
                               DefaultMode: =If(newMode, FormMode.New, editMode, FormMode.Edit, FormMode.View)
                               Item: |-
-                                =If(newMode, Defaults([@Tickets]), Coalesce(CurrentItem, RecordsGallery1.Selected))
+                                =RecordsGallery1.Selected
                               LayoutMinWidth: =300
                               NumberOfColumns: |-
                                 =1
@@ -996,7 +996,7 @@
                                           Items: |-
                                             =Choices([@Tickets].Department)
                                           Default: |-
-                                            =Parent.Default.Value
+                                            =If(Form1.Mode = FormMode.New, Blank(), RecordsGallery1.Selected.Department.Value)
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1095,7 +1095,7 @@
                                           Items: |-
                                             =Choices([@Tickets].Category)
                                           Default: |-
-                                            =Parent.Default.Value
+                                            =If(Form1.Mode = FormMode.New, Blank(), RecordsGallery1.Selected.Category.Value)
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1194,7 +1194,7 @@
                                           Items: |-
                                             =Choices([@Tickets].Priority)
                                           Default: |-
-                                            =Coalesce(Parent.Default.Value, "Média")
+                                            =If(Form1.Mode = FormMode.New, "Média", RecordsGallery1.Selected.Priority.Value)
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1295,7 +1295,7 @@
                                           Items: |-
                                             =Choices([@Tickets].Status)
                                           Default: |-
-                                            =If(Form1.Mode = FormMode.New, "Aberto", Coalesce(Parent.Default.Value, "Aberto"))
+                                            =If(Form1.Mode = FormMode.New, "Aberto", RecordsGallery1.Selected.Status.Value)
                                           AccessibleLabel: |-
                                             =Parent.DisplayName
                                           AllowEmptySelection: |-
@@ -1456,7 +1456,7 @@
                                     Required: |-
                                       =false
                                     Update: |-
-                                      =If(Form1.Mode = FormMode.New, Blank(), SdStatus.Selected.Value = "Resolvido", Coalesce(Form1.Item.ResolvedAt, Now()), Blank())
+                                      =If(Form1.Mode = FormMode.New, Blank(), SdStatus.Selected.Value = "Resolvido", Coalesce(RecordsGallery1.Selected.ResolvedAt, Now()), Blank())
                                     Width: |-
                                       =Parent.Width
                                     Height: |-
